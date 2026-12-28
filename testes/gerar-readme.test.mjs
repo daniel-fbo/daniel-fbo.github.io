@@ -65,6 +65,9 @@ for (const tema of ["claro", "escuro"])
     assert.doesNotMatch(svg, /undefined|NaN/);
     assert.match(svg, /prefers-reduced-motion:reduce/);
     for (const e of estacoes) assert.ok(svg.includes(`>${e.nome}<`), e.nome);
+    const vezes = (trecho) => svg.split(trecho).length - 1;
+    assert.equal(vezes('class="bolha"'), 12);
+    assert.equal(vezes('class="estrela"'), 4, "um terço das bolhas");
     // Toda animação usada existe, e o arquivo continua leve.
     for (const [, nome] of svg.matchAll(/animation:([\w-]+) /g))
       assert.ok(svg.includes(`@keyframes ${nome}{`), nome);

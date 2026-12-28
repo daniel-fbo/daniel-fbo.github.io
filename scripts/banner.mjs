@@ -24,7 +24,7 @@ const NOITE = { sobre: "coletivos", contato: "coletivos" };
 const n = (v, casas = 1) => String(Number(v.toFixed(casas)));
 const xDe = (p) => MARGEM + (LARGURA - 2 * MARGEM) * p;
 
-/** Estrela de cinco pontas, como a das bolhas do site. */
+/** Estrela de cinco pontas, como a das bolhas na margem do site. */
 function estrela(x, y, r) {
   const pontos = Array.from({ length: 10 }, (_, i) => {
     const raio = i % 2 ? r / 2 : r;
@@ -200,15 +200,20 @@ export function gerarBanner(perfil, tema) {
       return `<rect class="onda${i % 2 ? " b" : ""}" x="${-w / 2}" y="${y}" width="${w}" height="${n(3.4 + i * 0.3)}" rx="2.5"/>`;
     })
     .join("");
-  const bolhas = repetir(9, (_, i) => {
+  // Doze bolhas. Um terço leva estrela, em posições espalhadas pela largura.
+  const COM_ESTRELA = new Set([4, 6, 8, 10]);
+  const bolhas = repetir(12, (_, i) => {
+    const temEstrela = COM_ESTRELA.has(i);
     const x = 90 + ((i * 397) % 1030) + sorteio() * 40;
-    const r = 10 + sorteio() ** 2 * 18;
+    const y = HORIZONTE - 12;
+    const r = (temEstrela ? 13 : 7) + sorteio() ** 2 * (temEstrela ? 11 : 17);
     const ritmo = 18 + sorteio() * 14;
     const estilo = `animation-duration:${n(ritmo)}s;animation-delay:-${n(sorteio() * ritmo)}s`;
-    const y = HORIZONTE - 12;
     const k = r * 0.78; // raio do arco de reflexo, em cima à esquerda
-    const reflexo = `M${n(x - k * 0.94)} ${n(y - k * 0.34)}A${n(k)} ${n(k)} 0 0 1 ${n(x - k * 0.34)} ${n(y - k * 0.94)}`;
-    return `<g class="bolha" style="${estilo}"><circle cx="${n(x)}" cy="${HORIZONTE - 12}" r="${n(r)}" fill="url(#pelicula)" stroke="url(#aro)" stroke-width="1.8"/><path d="${estrela(x, y, r * 0.5)}" fill="#fff" stroke="#fff" stroke-width="${n(r * 0.1)}" stroke-linejoin="round" opacity=".88"/><path d="${reflexo}" fill="none" stroke="#fff" stroke-width="${n(r * 0.12)}" stroke-linecap="round" opacity=".9"/></g>`;
+    const dentro = temEstrela
+      ? `<path class="estrela" d="${estrela(x, y, r * 0.5)}" fill="#fff" stroke="#fff" stroke-width="${n(r * 0.1)}" stroke-linejoin="round" opacity=".88"/><path d="M${n(x - k * 0.94)} ${n(y - k * 0.34)}A${n(k)} ${n(k)} 0 0 1 ${n(x - k * 0.34)} ${n(y - k * 0.94)}" fill="none" stroke="#fff" stroke-width="${n(r * 0.12)}" stroke-linecap="round" opacity=".9"/>`
+      : `<circle cx="${n(x - r * 0.4)}" cy="${n(y - r * 0.4)}" r="${n(r * 0.17)}" fill="#fff" fill-opacity=".85"/>`;
+    return `<g class="bolha" style="${estilo}"><circle cx="${n(x)}" cy="${y}" r="${n(r)}" fill="url(#pelicula)" stroke="url(#aro)" stroke-width="1.8"/>${dentro}</g>`;
   });
 
   // Dial
