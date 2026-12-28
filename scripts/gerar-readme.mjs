@@ -43,7 +43,7 @@ export function gerar(perfil, { projetos }) {
     if (feitos.length) partes.push(feitos.map(linha).join("\n"));
     if (planejados.length)
       partes.push(
-        `Planejados, ainda sem código: ${planejados.map((p) => p.nome).join(", ")}.`,
+        `Planejados, ainda sem código: ${planejados.map((p) => (p.repo ? `[${p.nome}](${p.repo})` : p.nome)).join(", ")}.`,
       );
   }
   return partes.join("\n\n") + "\n";

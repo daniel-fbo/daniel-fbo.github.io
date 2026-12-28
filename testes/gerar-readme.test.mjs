@@ -36,6 +36,10 @@ test("planejado fica separado dos feitos", () => {
   const texto = gerar(perfil, { projetos: [p, planejado] });
   assert.match(texto, /\[\*\*Feito\*\*\]\(https:\/\/r\.com\): Resumo\. C\./);
   assert.match(texto, /ainda sem código: Futuro\./);
+  const comRepo = gerar(perfil, {
+    projetos: [{ ...planejado, repo: "https://r.com" }],
+  });
+  assert.match(comRepo, /ainda sem código: \[Futuro\]\(https:\/\/r\.com\)\./);
 });
 test("o banner traz o nome no texto alternativo e uma versão por tema", () => {
   const texto = gerar(perfil, { projetos: [p] });

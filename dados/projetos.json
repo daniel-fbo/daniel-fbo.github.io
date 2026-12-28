@@ -67,6 +67,25 @@
       "planejado": true
     },
     {
+      "id": "big-o-lab",
+      "nome": "Big O Lab",
+      "categoria": "coletivo",
+      "resumo": "Estima a complexidade de uma função Python na prática: roda com entradas crescentes, mede o tempo e ajusta a curva.",
+      "tecnologias": [
+        "Python",
+        "FastAPI",
+        "NumPy",
+        "SQLite",
+        "Docker",
+        "Pytest"
+      ],
+      "repo": "https://github.com/daniel-fbo/big-o-lab",
+      "ano": 2026,
+      "emGrupo": true,
+      "minhaParte": "Em dupla: lidero a API, a persistência e o estimador de complexidade.",
+      "planejado": true
+    },
+    {
       "id": "mini-c",
       "nome": "Mini-C",
       "categoria": "academico",
