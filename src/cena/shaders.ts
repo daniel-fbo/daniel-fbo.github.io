@@ -192,6 +192,19 @@ varying vec2 vP;
 varying float vVida, vFase, vRaio;
 uniform float uTempo;
 uniform vec3 uClaro;
+// Distância até uma estrela de cinco pontas, de raio r. Dobra o plano pelos
+// eixos de simetria até sobrar meia ponta, e mede a distância a essa aresta.
+float estrela(vec2 p, float r) {
+  const vec2 k1 = vec2(0.809017, -0.587785), k2 = vec2(-0.809017, -0.587785);
+  p.x = abs(p.x);
+  p -= 2.0 * max(dot(k1, p), 0.0) * k1;
+  p -= 2.0 * max(dot(k2, p), 0.0) * k2;
+  p.x = abs(p.x);
+  p.y -= r;
+  vec2 aresta = 0.5 * vec2(-k1.y, k1.x) - vec2(0.0, 1.0);
+  float h = clamp(dot(p, aresta) / dot(aresta, aresta), 0.0, r);
+  return length(p - aresta * h) * sign(p.y * aresta.x - p.x * aresta.y);
+}
 void main() {
   vec2 p = vec2(vP.x, vP.y);
   float d = length(p), w = 1.2 / vRaio;
@@ -199,7 +212,17 @@ void main() {
   float aro = smoothstep(0.55, 1.0, d);
   // Película fina: a cor gira com o ângulo e com a espessura.
   vec3 cor = 0.6 + 0.4 * cos(6.283 * (vec3(0.0, 0.33, 0.67) + d * 0.9 + vFase + 0.12 * atan(p.y, p.x) + uTempo * 0.04));
-  float brilho = smoothstep(0.17, 0.17 - w, length(p - vec2(-0.42, -0.42)));
+  // Estrela pintada na bolha: perto da borda a superfície se curva e a comprime.
+  // Ela balança e desliza de leve, como se a bolha girasse.
+  float giro = 0.3 * sin(uTempo * 0.6 + vFase * 20.0);
+  vec2 s = p * (1.0 + 0.45 * d * d) - 0.07 * vec2(sin(uTempo * 0.5 + vFase * 9.0), cos(uTempo * 0.4 + vFase * 7.0));
+  vec2 q = mat2(cos(giro), sin(giro), -sin(giro), cos(giro)) * vec2(s.x, -s.y);
+  float marca = smoothstep(w * 0.6, -w * 0.6, estrela(q, 0.52) - 0.07);
+  // Reflexos em arco, afinando nas pontas: o maior em cima, o menor embaixo.
+  float lado = dot(p / max(d, 0.001), vec2(-0.707));
+  float arco = 0.075 * smoothstep(0.62, 0.95, lado) + 0.045 * smoothstep(0.82, 0.98, -lado);
+  float reflexo = smoothstep(w * 0.6, -w * 0.6, abs(d - 0.79) - arco) * step(0.001, arco);
+  float brilho = max(marca * 0.9, reflexo);
   float a = dentro * (0.07 + 0.6 * aro * aro) * smoothstep(1.0, 0.9, vVida);
   vec3 c = mix(cor, uClaro, 0.35);
   float b = brilho * 0.85 * smoothstep(1.0, 0.9, vVida);

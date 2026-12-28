@@ -675,10 +675,33 @@ article p {
     aspect-ratio: 1;
     border: 2px solid rgb(255 255 255 / 0.35);
     border-radius: 50%;
-    background: radial-gradient(
-      circle at 30% 28%,
-      rgb(255 255 255 / 0.7) 0 9%,
-      transparent 11%
+  }
+  /* Reflexo em arco: só um lado da borda aparece, e ela afina nas pontas. */
+  .bolhas i::after {
+    content: "";
+    position: absolute;
+    inset: 5%;
+    border: 2px solid transparent;
+    border-top-color: rgb(255 255 255 / 0.75);
+    border-radius: 50%;
+    transform: rotate(-45deg);
+  }
+  .bolhas i::before {
+    content: "";
+    position: absolute;
+    inset: 19%;
+    background: rgb(255 255 255 / 0.55);
+    clip-path: polygon(
+      50% 0,
+      64.7% 29.8%,
+      97.6% 34.5%,
+      73.8% 57.7%,
+      79.4% 90.5%,
+      50% 75%,
+      20.6% 90.5%,
+      26.2% 57.7%,
+      2.4% 34.5%,
+      35.3% 29.8%
     );
   }
   .bolhas i:nth-child(1) {

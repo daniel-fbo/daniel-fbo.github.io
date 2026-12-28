@@ -24,6 +24,16 @@ const NOITE = { sobre: "coletivos", contato: "coletivos" };
 const n = (v, casas = 1) => String(Number(v.toFixed(casas)));
 const xDe = (p) => MARGEM + (LARGURA - 2 * MARGEM) * p;
 
+/** Estrela de cinco pontas, como a das bolhas do site. */
+function estrela(x, y, r) {
+  const pontos = Array.from({ length: 10 }, (_, i) => {
+    const raio = i % 2 ? r / 2 : r;
+    const a = (i * Math.PI) / 5;
+    return `${n(x + raio * Math.sin(a), 2)} ${n(y - raio * Math.cos(a), 2)}`;
+  });
+  return `M${pontos.join("L")}Z`;
+}
+
 /** A música do site: duração em segundos e as notas, em frações dela. */
 export function lerMusica() {
   const fonte = ler("dsp/musica.hpp", "utf8");
@@ -192,10 +202,13 @@ export function gerarBanner(perfil, tema) {
     .join("");
   const bolhas = repetir(9, (_, i) => {
     const x = 90 + ((i * 397) % 1030) + sorteio() * 40;
-    const r = 7 + sorteio() ** 2 * 17;
+    const r = 10 + sorteio() ** 2 * 18;
     const ritmo = 18 + sorteio() * 14;
     const estilo = `animation-duration:${n(ritmo)}s;animation-delay:-${n(sorteio() * ritmo)}s`;
-    return `<g class="bolha" style="${estilo}"><circle cx="${n(x)}" cy="${HORIZONTE - 12}" r="${n(r)}" fill="url(#pelicula)" stroke="url(#aro)" stroke-width="1.8"/><circle cx="${n(x - r * 0.4)}" cy="${n(HORIZONTE - 12 - r * 0.4)}" r="${n(r * 0.17)}" fill="#fff" fill-opacity=".85"/></g>`;
+    const y = HORIZONTE - 12;
+    const k = r * 0.78; // raio do arco de reflexo, em cima à esquerda
+    const reflexo = `M${n(x - k * 0.94)} ${n(y - k * 0.34)}A${n(k)} ${n(k)} 0 0 1 ${n(x - k * 0.34)} ${n(y - k * 0.94)}`;
+    return `<g class="bolha" style="${estilo}"><circle cx="${n(x)}" cy="${HORIZONTE - 12}" r="${n(r)}" fill="url(#pelicula)" stroke="url(#aro)" stroke-width="1.8"/><path d="${estrela(x, y, r * 0.5)}" fill="#fff" stroke="#fff" stroke-width="${n(r * 0.1)}" stroke-linejoin="round" opacity=".88"/><path d="${reflexo}" fill="none" stroke="#fff" stroke-width="${n(r * 0.12)}" stroke-linecap="round" opacity=".9"/></g>`;
   });
 
   // Dial
