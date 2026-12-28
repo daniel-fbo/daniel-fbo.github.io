@@ -1,0 +1,76 @@
+---
+import { ClientRouter } from "astro:transitions";
+import perfil from "../../dados/perfil.json";
+import Cidade from "../components/Cidade.astro";
+import Dial from "../components/Dial.astro";
+import Emblema from "../components/Emblema.astro";
+import { endereco, type Estacao } from "../estacoes";
+import titulo from "../fontes/dela-gothic-one.woff2?url";
+import texto from "../fontes/zen-kaku-gothic-new-400.woff2?url";
+import "../horizonte.css";
+import Cabeca from "./Cabeca.astro";
+
+interface Props {
+  estacao: Estacao;
+}
+const { estacao } = Astro.props;
+---
+
+<!doctype html>
+<html
+  lang="pt-BR"
+  data-estacao={estacao.id}
+  style={`--p:${estacao.posicao}`}
+  transition:animate="none"
+>
+  <head>
+    <Cabeca estacao={estacao} />
+    <link rel="preload" href={titulo} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={texto} as="font" type="font/woff2" crossorigin />
+    <ClientRouter />
+  </head>
+  <body>
+    <a class="pular" href="#conteudo">
+      Ir para o conteúdo
+    </a>
+    <header>
+      <a class="marca" href="/">
+        <Emblema />
+        <span>{perfil.nome}</span>
+      </a>
+      <p>{perfil.curso}</p>
+      <a class="modo" href={endereco(estacao, "simples")} data-astro-reload>
+        Modo simples
+      </a>
+    </header>
+    <div
+      class="cena"
+      aria-hidden="true"
+      transition:persist="cena"
+      transition:animate="none"
+    >
+      <div class="astro">
+        <Emblema />
+      </div>
+      <Cidade />
+    </div>
+    <div class="horizonte" transition:persist="dial" transition:animate="none">
+      <Dial atual={estacao} />
+    </div>
+    <div class="bolhas" aria-hidden="true">
+      <i></i>
+      <i></i>
+      <i></i>
+      <i></i>
+      <i></i>
+      <i></i>
+    </div>
+    <main id="conteudo" tabindex="-1" transition:animate="fade">
+      <h1>{estacao.titulo}</h1>
+      <slot />
+    </main>
+    <script>
+      import "../dial";
+    </script>
+  </body>
+</html>

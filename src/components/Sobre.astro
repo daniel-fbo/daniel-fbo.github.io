@@ -1,0 +1,64 @@
+---
+import perfil from "../../dados/perfil.json";
+
+const experiencias = [
+  {
+    cargo: "Iniciação Científica em Matemática (PICME), UnB",
+    periodo: "ago. 2026 – atual",
+    texto:
+      "Pesquisa em Teoria dos Grafos, em programa voltado a medalhistas de olimpíadas de matemática.",
+  },
+  {
+    cargo: "Monitor de Métodos de Desenvolvimento de Software, UnB",
+    periodo: "ago. 2026 – dez. 2026",
+    texto:
+      "Orientei equipes em Git Flow, testes e documentação, do início do projeto à entrega.",
+  },
+  {
+    cargo: "Monitor de Algoritmos e Programação de Computadores, UnB",
+    periodo: "ago. 2025 – jul. 2026",
+    texto: "Apoiei estudantes iniciantes em lógica e programação em C.",
+  },
+];
+---
+
+<div class="sobre">
+  <section>
+    <h2>Ferramentas</h2>
+    <ul>
+      {perfil.ferramentas.map((f) => (
+        <li>
+          <strong>{f.nome}</strong>: {f.uso}
+        </li>
+      ))}
+    </ul>
+    <p>
+      <a href="/curriculo.pdf">Currículo (PDF)</a>
+    </p>
+  </section>
+  <section class="experiencia">
+    <h2>Experiência</h2>
+    {experiencias.map((e) => (
+      <article>
+        <h3>{e.cargo}</h3>
+        <p class="detalhe">{e.periodo}</p>
+        <p>{e.texto}</p>
+      </article>
+    ))}
+  </section>
+  <section>
+    <h2>Formação</h2>
+    <p>
+      Bacharelado em Engenharia de Software, UnB, mar. 2025 – dez. 2029
+      (previsão).
+    </p>
+  </section>
+  <section>
+    <h2>Prêmios e idiomas</h2>
+    <ul>
+      <li>OBMEP: uma medalha de prata e duas de bronze, em nível nacional</li>
+      <li>Inglês: avançado, certificado pelo CIL em 2026</li>
+      <li>Espanhol: básico a intermediário</li>
+    </ul>
+  </section>
+</div>

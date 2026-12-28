@@ -2,13 +2,14 @@
 // links, capturas de tela e Lighthouse. Resultados em .tmp/verificar/.
 import { spawn } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, readdirSync } from "node:fs";
-import { join } from "node:path";
+import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { gzipSync } from "node:zlib";
 import { preview } from "astro";
 import configAstro from "../astro.config.mjs";
 import lighthouse, { desktopConfig } from "lighthouse";
 import puppeteer from "puppeteer-core";
+import { testarDial } from "./testar-dial.mjs";
 
 const raiz = fileURLToPath(new URL("..", import.meta.url));
 const dist = join(raiz, "dist");
@@ -59,6 +60,19 @@ const proprio = new URL(configAstro.site).host;
 const externos = new Set();
 for (const { url, html } of paginas) {
   const kb = { js: 0, css: 0, html: gzipSync(html).length / 1024 };
+  const contados = new Set();
+  // Conta também os módulos importados; import() dinâmico fica de fora.
+  const somar = (tipo, arquivo) => {
+    if (contados.has(arquivo)) return;
+    contados.add(arquivo);
+    const conteudo = readFileSync(arquivo);
+    kb[tipo] += gzipSync(conteudo).length / 1024;
+    if (tipo !== "js") return;
+    for (const [, modulo] of conteudo
+      .toString()
+      .matchAll(/(?:from|import)\s*["'](\.[^"']+)["']/g))
+      somar("js", join(dirname(arquivo), modulo));
+  };
   for (const [, , endereco] of html.matchAll(
     /\s(href|src|component-url|renderer-url)="([^"]+)"/g,
   )) {
@@ -77,7 +91,7 @@ for (const { url, html } of paginas) {
       continue;
     }
     const tipo = /\.(js|css)$/.exec(arquivo)?.[1];
-    if (tipo) kb[tipo] += gzipSync(readFileSync(arquivo)).length / 1024;
+    if (tipo) somar(tipo, arquivo);
   }
   const resumo = Object.entries(kb).map(([t, v]) => `${t} ${v.toFixed(1)} KB`);
   relatar(
@@ -139,13 +153,21 @@ try {
       relatar(`tela ${url} ${tela}`, !erros.length, erros.join("; "));
     }
   }
+  for (const [tela, [width, height]] of Object.entries(TELAS)) {
+    try {
+      await testarDial(navegador, base, { width, height });
+      relatar(`dial ${tela}`, true);
+    } catch (e) {
+      relatar(`dial ${tela}`, false, e.message);
+    }
+  }
   await conferirExternos;
 
   // Um por vez: medições simultâneas distorcem a nota de desempenho.
   const porta = Number(new URL(navegador.wsEndpoint()).port);
   const alvos = process.argv.includes("--todas")
     ? paginas
-    : paginas.filter((p) => p.url === "/");
+    : paginas.filter((p) => ["/", "/simples/"].includes(p.url));
   for (const { url } of alvos) {
     for (const [tela, config] of [
       ["celular", undefined],

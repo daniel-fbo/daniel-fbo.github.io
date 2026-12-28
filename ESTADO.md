@@ -4,10 +4,11 @@
 
 **Publicado em 28/12/2026:** site em https://daniel-fbo.github.io (deploy pelo GitHub Actions a cada push na `main`), README do perfil e READMEs dos fixados.
 
-**Próximo passo:** o Daniel escolhe entre as maquetes `.tmp/mockups/a-receiver.html` e `.tmp/mockups/b-horizonte.html`. Depois, registrar paleta, fontes e emblema na skill `identidade` e implementar com effort medium.
+**Próximo passo:** o Daniel testa a Fase 2 localmente e autoriza o push. Depois, Fase 3 (cena em tempo real), effort medium.
 
 ## Decisões do Daniel
 
+- Fase 2: direção "Horizonte" com cabeçalho compacto, fontes proporcionais e texto centralizado nos balões. Detalhes na skill `identidade`.
 - O e-mail pode ser público.
 - O site inclui currículo, experiências e prêmios. A fonte é `curriculo.local.pdf` (cópia local, fora do Git).
 - Tabela de repositórios aprovada em 28/12/2026. Já aplicado: `estudos` privado, `github-readme-stats` e `personal-portfolio` arquivados, descrições e tópicos.
@@ -20,6 +21,11 @@
 
 ## Decisões técnicas
 
+- Dois modos com o mesmo conteúdo (`src/components/Conteudo.astro`): completo em `/` e só texto em `/simples/`, com endereço canônico no completo.
+- `ClientRouter` do Astro no modo completo: a cena e o dial persistem entre as páginas. Isso prepara o canvas da Fase 3 e o som da Fase 4, que não pode cortar.
+- Durante a transição, o Chromium entrega os toques ao `<html>`; por isso o dial detecta o arrasto pela posição.
+- "Ligar som" só entra na Fase 4, quando funcionar.
+- Capturas de tela com várias abas em paralelo travam o Chromium: uma por vez.
 - Astro 7.5.3 e Node 22.24.0, instalado pelo nvm.
 - TypeScript fixado em 6.0.3: `@astrojs/check` ainda não aceita o 7.
 - Testes com `node:test`, sem dependência extra.

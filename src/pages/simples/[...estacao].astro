@@ -1,0 +1,12 @@
+---
+import Conteudo from "../../components/Conteudo.astro";
+import { rotas } from "../../estacoes";
+import Simples from "../../layouts/Simples.astro";
+
+export const getStaticPaths = rotas;
+const { estacao } = Astro.props;
+---
+
+<Simples estacao={estacao}>
+  <Conteudo estacao={estacao} />
+</Simples>

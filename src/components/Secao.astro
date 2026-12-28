@@ -1,0 +1,32 @@
+---
+import { secoes } from "../projetos";
+import Projeto from "./Projeto.astro";
+
+interface Props {
+  id: string;
+}
+const secao = secoes.find((s) => s.id === Astro.props.id)!;
+const feitos = secao.projetos.filter((p) => !p.planejado);
+const planejados = secao.projetos.filter((p) => p.planejado);
+---
+
+<p>{secao.descricao}</p>
+{feitos.length > 0 && (
+  <section aria-labelledby="feitos">
+    <h2 id="feitos">Projetos com código</h2>
+    {feitos.map((p) => (
+      <Projeto projeto={p} />
+    ))}
+  </section>
+)}
+{planejados.length > 0 && (
+  <section aria-labelledby="planejados">
+    <h2 id="planejados">Planejados</h2>
+    <p>Ideias definidas, ainda sem código.</p>
+    <div class="planejados">
+      {planejados.map((p) => (
+        <Projeto projeto={p} />
+      ))}
+    </div>
+  </section>
+)}

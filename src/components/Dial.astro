@@ -1,0 +1,46 @@
+---
+import { endereco, estacoes, FAIXA, type Estacao } from "../estacoes";
+
+interface Props {
+  atual: Estacao;
+}
+const { atual } = Astro.props;
+const passos = (FAIXA.fim - FAIXA.inicio) * 5;
+const riscos = Array.from({ length: passos + 1 }, (_, i) => ({
+  x: (i / passos) * 100,
+  tipo: i % 10 === 0 ? "maior" : i % 5 === 0 ? "medio" : "menor",
+  numero: i % 10 === 0 ? FAIXA.inicio + i / 5 : undefined,
+}));
+---
+
+<nav class="dial" aria-label="Principal">
+  <div class="reflexo" aria-hidden="true">
+    {[92, 70, 104, 58, 80, 44, 60, 30, 18].map((w) => (
+      <i style={`--w:${w}`} />
+    ))}
+  </div>
+  <div class="trilho">
+    <div class="escala" aria-hidden="true">
+      {riscos.map((r) => (
+        <i class={r.tipo} style={`left:${r.x.toFixed(2)}%`}>
+          {r.numero && <span>{r.numero}</span>}
+        </i>
+      ))}
+    </div>
+    <ul>
+      {estacoes.map((e) => (
+        <li style={`left:${(e.posicao * 100).toFixed(2)}%`}>
+          <a
+            href={endereco(e, "completo")}
+            data-estacao={e.id}
+            data-posicao={e.posicao}
+            aria-current={e.id === atual.id ? "page" : undefined}
+          >
+            <span>{e.nome}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+    <div class="ponteiro" aria-hidden="true"></div>
+  </div>
+</nav>

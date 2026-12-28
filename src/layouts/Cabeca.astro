@@ -1,0 +1,22 @@
+---
+import { endereco, type Estacao } from "../estacoes";
+
+interface Props {
+  estacao: Estacao;
+}
+const { estacao } = Astro.props;
+const titulo = estacao.caminho
+  ? `${estacao.titulo} | Daniel Filipe`
+  : "Daniel Filipe";
+// O modo simples repete o conteúdo: o endereço oficial é o do modo completo.
+const canonico = new URL(endereco(estacao, "completo"), Astro.site);
+---
+
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content={estacao.descricao} />
+<meta property="og:title" content={titulo} />
+<meta property="og:description" content={estacao.descricao} />
+<link rel="canonical" href={canonico} />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<title>{titulo}</title>

@@ -1,0 +1,609 @@
+/* Modo completo. O céu é o cabeçalho, a linha do mar é o dial e o texto fica
+   dentro do mar. Cada estação é uma hora do dia, com paleta própria. */
+
+/* As métricas originais deixam as maiúsculas 0,086em abaixo do centro da
+   linha. Aqui, subida - descida = altura das maiúsculas, e todo texto fica
+   centralizado em botões e balões. */
+@font-face {
+  font-family: "Dela Gothic One";
+  src: url("./fontes/dela-gothic-one.woff2") format("woff2");
+  font-display: swap;
+  ascent-override: 108.7%;
+  descent-override: 36.1%;
+}
+@font-face {
+  font-family: "Zen Kaku Gothic New";
+  src: url("./fontes/zen-kaku-gothic-new-400.woff2") format("woff2");
+  font-display: swap;
+  ascent-override: 107.4%;
+  descent-override: 37.4%;
+}
+@font-face {
+  font-family: "Zen Kaku Gothic New";
+  font-weight: 700;
+  src: url("./fontes/zen-kaku-gothic-new-700.woff2") format("woff2");
+  font-display: swap;
+  ascent-override: 107.4%;
+  descent-override: 37.4%;
+}
+
+/* Registradas para o navegador conseguir animar a troca de paleta. */
+@property --ceu1 {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #ffc08a;
+}
+@property --ceu2 {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #ff9272;
+}
+@property --ceu3 {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #ee6a74;
+}
+@property --morro {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #a8425f;
+}
+@property --casa {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #4a2148;
+}
+@property --fruta {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #ffd95e;
+}
+@property --nome {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #3a1238;
+}
+@property --mar {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #143a52;
+}
+@property --fundo {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #0a2438;
+}
+
+/* Pôr do sol */
+:root {
+  --ceu1: #ffc08a;
+  --ceu2: #ff9272;
+  --ceu3: #ee6a74;
+  --morro: #a8425f;
+  --casa: #4a2148;
+  --fruta: #ffd95e;
+  --nome: #3a1238;
+  --mar: #143a52;
+  --fundo: #0a2438;
+  --luz: #ffe07a;
+  --claro: #fff4dc;
+  --suave: #c9dbe6;
+  --margem: clamp(1.25rem, 5vw, 5rem);
+  --p: 0.1;
+}
+/* Hora azul */
+:root[data-estacao="individuais"] {
+  --ceu1: #7ea6e0;
+  --ceu2: #5b7fca;
+  --ceu3: #4560ab;
+  --morro: #2f4386;
+  --casa: #1a2455;
+  --fruta: #ffc14d;
+  --nome: #0e1740;
+  --mar: #15366a;
+  --fundo: #0b1f45;
+}
+/* Anoitecer */
+:root[data-estacao="coletivos"] {
+  --ceu1: #4b3f86;
+  --ceu2: #7a4c98;
+  --ceu3: #c0608f;
+  --morro: #5a2f6e;
+  --casa: #27163f;
+  --fruta: #ffb48f;
+  --nome: #fff4dc;
+  --mar: #2b2358;
+  --fundo: #18133a;
+}
+/* Noite alta */
+:root[data-estacao="academicos"] {
+  --ceu1: #1c2b5e;
+  --ceu2: #24397a;
+  --ceu3: #325096;
+  --morro: #182554;
+  --casa: #0b1230;
+  --fruta: #fff0b8;
+  --nome: #fff4dc;
+  --mar: #0f2350;
+  --fundo: #081433;
+}
+/* Amanhecer */
+:root[data-estacao="contato"] {
+  --ceu1: #9fd6d2;
+  --ceu2: #c9dfc9;
+  --ceu3: #ffd0a6;
+  --morro: #6fa3a6;
+  --casa: #2c5a68;
+  --fruta: #ffa183;
+  --nome: #123c49;
+  --mar: #174b5a;
+  --fundo: #0d3644;
+  --luz: #fff3c0;
+}
+
+*,
+::before,
+::after {
+  box-sizing: border-box;
+}
+html {
+  background: var(--fundo);
+}
+body {
+  min-height: 100vh;
+  margin: 0;
+  overflow-x: clip;
+  background: linear-gradient(var(--mar), var(--fundo) 90rem);
+  color: var(--claro);
+  font:
+    400 1.0625rem/1.65 "Zen Kaku Gothic New",
+    system-ui,
+    sans-serif;
+}
+a {
+  color: var(--fruta);
+  text-underline-offset: 0.2em;
+}
+:focus-visible {
+  outline: 3px solid var(--claro);
+  outline-offset: 3px;
+}
+h1,
+h2,
+h3,
+p,
+ul {
+  margin: 0;
+}
+h1,
+h2,
+.marca {
+  font-family: "Dela Gothic One", system-ui, sans-serif;
+  font-weight: 400;
+  line-height: 1.25;
+}
+h1 {
+  font-size: clamp(1.6rem, 1.35rem + 1vw, 2.1rem);
+}
+h2 {
+  font-size: 1.25rem;
+}
+h3 {
+  font-size: 1.125rem;
+  line-height: 1.4;
+}
+.pular {
+  position: absolute;
+  z-index: 3;
+  left: -100vw;
+  padding: 0.75rem 1.25rem;
+  background: var(--fundo);
+}
+.pular:focus {
+  left: 0;
+}
+
+/* Cabeçalho */
+header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 1.75rem;
+  min-height: 4.75rem;
+  padding: 0.75rem var(--margem);
+  background: var(--ceu1);
+  color: var(--nome);
+}
+header :focus-visible {
+  outline-color: var(--nome);
+}
+header a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  color: inherit;
+}
+.marca {
+  gap: 0.7rem;
+  font-size: 1.3rem;
+  text-decoration: none;
+}
+.marca .emblema {
+  width: 2.5rem;
+}
+.marca :is(.e-fruta, .e-folha) {
+  fill: var(--nome);
+}
+.marca .e-antena {
+  stroke: var(--nome);
+}
+.marca .e-mar {
+  fill: var(--ceu2);
+}
+.marca .e-folha {
+  stroke: var(--ceu1);
+}
+.modo {
+  margin-left: auto;
+  font-weight: 700;
+}
+
+/* Paisagem */
+.cena {
+  --alcance: clamp(6.5rem, 17vh, 10.5rem);
+  position: relative;
+  height: clamp(15rem, 36vh, 22rem);
+  overflow: hidden;
+  background: linear-gradient(
+    var(--ceu1) 26%,
+    var(--ceu2) 26% 62%,
+    var(--ceu3) 62%
+  );
+}
+.cidade {
+  position: absolute;
+  inset: auto 0 0;
+  width: 100%;
+  height: clamp(7.5rem, 20vh, 12.5rem);
+}
+.c-morro {
+  fill: var(--morro);
+}
+.c-predios {
+  fill: var(--casa);
+}
+.c-torre {
+  stroke: var(--casa);
+}
+.c-janelas {
+  fill: var(--luz);
+}
+.c-farol {
+  fill: #ff5b4d;
+}
+/* A fruta faz um arco no céu: nasce e se põe atrás da cidade. */
+.astro {
+  position: absolute;
+  bottom: calc(1.5rem + var(--alcance) * 4 * var(--p) * (1 - var(--p)));
+  transform: translateX(-50%);
+}
+.astro,
+.reflexo {
+  left: calc(var(--margem) + (100% - 2 * var(--margem)) * var(--p));
+}
+.astro .emblema {
+  display: block;
+  width: clamp(4.5rem, 8vw, 6.5rem);
+}
+.e-antena {
+  stroke: var(--fruta);
+}
+.e-fruta {
+  fill: var(--fruta);
+}
+.e-folha {
+  fill: var(--casa);
+}
+.e-mar {
+  fill: var(--morro);
+}
+
+/* Dial */
+.dial {
+  position: relative;
+  border-top: 3px solid var(--claro);
+  padding: 0 var(--margem);
+}
+.trilho {
+  position: relative;
+  height: 6.75rem;
+  touch-action: pan-y;
+  cursor: ew-resize;
+  user-select: none;
+}
+.escala i {
+  position: absolute;
+  top: 0;
+  width: 1px;
+  height: 0.55rem;
+  background: var(--claro);
+}
+.escala .medio {
+  height: 0.9rem;
+}
+.escala .maior {
+  width: 2px;
+  height: 1.3rem;
+  margin-left: -0.5px;
+}
+.escala span {
+  position: absolute;
+  top: 1.45rem;
+  left: 50%;
+  padding: 0 0.25rem;
+  transform: translateX(-50%);
+  background: var(--mar);
+  font-size: 0.875rem;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 1.3;
+}
+.trilho ul {
+  padding: 0;
+  list-style: none;
+}
+.trilho li {
+  position: absolute;
+  top: 3.2rem;
+  transform: translateX(-50%);
+}
+.trilho a {
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  color: var(--claro);
+  font-weight: 700;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.trilho a span {
+  display: grid;
+  place-items: center;
+  height: 2.1rem;
+  padding: 0 0.95rem;
+  border-radius: 2.1rem;
+  background: var(--mar);
+}
+.trilho a:hover span {
+  text-decoration: underline;
+}
+.trilho a[aria-current] span,
+.arrastando .trilho a[data-perto] span {
+  background: var(--fruta);
+  color: #1a1433;
+}
+.arrastando .trilho a[aria-current]:not([data-perto]) span {
+  background: var(--mar);
+  color: var(--claro);
+}
+.ponteiro {
+  position: absolute;
+  top: -3px;
+  left: calc(100% * var(--p));
+  width: 5px;
+  height: 2.1rem;
+  margin-left: -2.5px;
+  border-radius: 0 0 5px 5px;
+  background: var(--fruta);
+}
+.reflexo {
+  position: absolute;
+  top: 0.4rem;
+  display: grid;
+  justify-items: center;
+  gap: 0.55rem;
+  transform: translateX(-50%);
+}
+.reflexo i {
+  width: calc(var(--w) * 1px);
+  height: 5px;
+  border-radius: 5px;
+  background: var(--fruta);
+  opacity: 0.4;
+}
+.reflexo i:nth-child(n + 5) {
+  opacity: 0.25;
+}
+
+/* Conteúdo */
+main {
+  max-width: 76rem;
+  padding: 2rem var(--margem) 5rem;
+}
+main:focus {
+  outline: none;
+}
+main > p {
+  margin-top: 0.5rem;
+}
+.contato {
+  margin-top: 1rem;
+}
+main h2 {
+  margin: 2.25rem 0 0.9rem;
+}
+main ul {
+  padding: 0;
+  list-style: none;
+}
+main li + li,
+main section > p:not(:first-of-type) {
+  margin-top: 0.5rem;
+}
+article {
+  max-width: 44rem;
+}
+article + article {
+  margin-top: 1.75rem;
+}
+article p {
+  margin-top: 0.3rem;
+}
+.detalhe {
+  color: var(--suave);
+}
+.sobre section > ul + p {
+  margin-top: 0.9rem;
+}
+.planejados {
+  display: grid;
+  gap: 1.75rem 3rem;
+  margin-top: 1.25rem;
+}
+.planejados article {
+  margin: 0;
+}
+@media (min-width: 50rem) {
+  .sobre {
+    display: grid;
+    grid-template: auto auto 1fr / 1fr 1.6fr;
+    gap: 0 4.5rem;
+    max-width: 62rem;
+  }
+  .experiencia {
+    grid-area: 1 / 2 / span 3;
+  }
+  .planejados {
+    grid-template-columns: 1fr 1fr;
+    max-width: 62rem;
+  }
+}
+
+/* Bolhas: só na margem livre das telas largas. */
+.bolhas {
+  display: none;
+}
+@media (min-width: 85rem) {
+  .bolhas {
+    display: block;
+    position: fixed;
+    inset: 55% 0 0 80%;
+    pointer-events: none;
+  }
+  .bolhas i {
+    position: absolute;
+    left: calc(var(--x) * 1%);
+    top: calc(var(--y) * 1%);
+    width: calc(var(--t) * 1px);
+    aspect-ratio: 1;
+    border: 2px solid rgb(255 255 255 / 0.35);
+    border-radius: 50%;
+    background: radial-gradient(
+      circle at 30% 28%,
+      rgb(255 255 255 / 0.7) 0 9%,
+      transparent 11%
+    );
+  }
+  .bolhas i:nth-child(1) {
+    --x: 20;
+    --y: 30;
+    --t: 22;
+  }
+  .bolhas i:nth-child(2) {
+    --x: 45;
+    --y: 62;
+    --t: 12;
+  }
+  .bolhas i:nth-child(3) {
+    --x: 60;
+    --y: 22;
+    --t: 36;
+  }
+  .bolhas i:nth-child(4) {
+    --x: 75;
+    --y: 55;
+    --t: 16;
+  }
+  .bolhas i:nth-child(5) {
+    --x: 30;
+    --y: 78;
+    --t: 26;
+  }
+  .bolhas i:nth-child(6) {
+    --x: 5;
+    --y: 88;
+    --t: 14;
+  }
+}
+@media (max-width: 56rem) {
+  header p {
+    order: 1;
+    width: 100%;
+    font-size: 0.95rem;
+    line-height: 1.4;
+    text-wrap: balance;
+  }
+}
+@media (max-width: 43.75rem) {
+  .cena {
+    --alcance: 6.25rem;
+    height: 13.5rem;
+  }
+  /* Dois andares, para os nomes não se encostarem. */
+  .trilho {
+    height: 9.25rem;
+  }
+  .trilho li:nth-child(even) {
+    top: 5.95rem;
+  }
+  .trilho a span {
+    padding: 0 0.7rem;
+  }
+  .escala .menor {
+    display: none;
+  }
+  .reflexo i {
+    width: calc(var(--w) * 0.6px);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :root {
+    transition:
+      --ceu1 0.7s,
+      --ceu2 0.7s,
+      --ceu3 0.7s,
+      --morro 0.7s,
+      --casa 0.7s,
+      --fruta 0.7s,
+      --nome 0.7s,
+      --mar 0.7s,
+      --fundo 0.7s;
+  }
+  .astro {
+    transition:
+      left 0.7s ease-out,
+      bottom 0.7s ease-out;
+  }
+  .reflexo {
+    transition: left 0.7s ease-out;
+  }
+  .ponteiro {
+    transition: left 0.55s cubic-bezier(0.3, 1.25, 0.5, 1);
+  }
+  .arrastando :is(.astro, .reflexo, .ponteiro) {
+    transition: none;
+  }
+  /* Sobem uma vez por estação e param. */
+  .bolhas i {
+    animation: subir 4s ease-out both;
+  }
+  @keyframes subir {
+    from {
+      transform: translateY(5rem);
+      opacity: 0;
+    }
+  }
+}

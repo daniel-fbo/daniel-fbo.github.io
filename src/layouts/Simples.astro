@@ -1,0 +1,53 @@
+---
+import perfil from "../../dados/perfil.json";
+import { endereco, estacoes, type Estacao } from "../estacoes";
+import "../simples.css";
+import Cabeca from "./Cabeca.astro";
+
+interface Props {
+  estacao: Estacao;
+}
+const { estacao } = Astro.props;
+---
+
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <Cabeca estacao={estacao} />
+  </head>
+  <body>
+    <a class="pular" href="#conteudo">
+      Ir para o conteúdo
+    </a>
+    <header>
+      <nav aria-label="Principal">
+        <ul>
+          {estacoes.map((e) => (
+            <li>
+              <a
+                href={endereco(e, "simples")}
+                aria-current={e.id === estacao.id ? "page" : undefined}
+              >
+                {e.nome}
+              </a>
+            </li>
+          ))}
+          <li>
+            <a href={endereco(estacao, "completo")}>Modo completo</a>
+          </li>
+        </ul>
+      </nav>
+    </header>
+    <main id="conteudo" tabindex="-1">
+      {estacao.id === "sobre" ? (
+        <>
+          <h1>{perfil.nome}</h1>
+          <p>{perfil.curso}</p>
+        </>
+      ) : (
+        <h1>{estacao.titulo}</h1>
+      )}
+      <slot />
+    </main>
+  </body>
+</html>

@@ -1,0 +1,20 @@
+---
+import type { Estacao } from "../estacoes";
+import Contato from "./Contato.astro";
+import Secao from "./Secao.astro";
+import Sobre from "./Sobre.astro";
+
+// O mesmo conteúdo serve aos dois modos: só o layout e o CSS mudam.
+interface Props {
+  estacao: Estacao;
+}
+const { id } = Astro.props.estacao;
+---
+
+{id === "sobre" ? (
+  <Sobre />
+) : id === "contato" ? (
+  <Contato />
+) : (
+  <Secao id={id} />
+)}
