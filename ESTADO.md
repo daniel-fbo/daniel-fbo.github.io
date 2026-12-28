@@ -2,7 +2,9 @@
 
 **Fase atual:** 1 (conteúdo e modo simples), effort medium. A Fase 0 foi aprovada em 28/12/2026.
 
-**Próximo passo:** o modo simples e o README do perfil estão prontos localmente. Esperar o OK do Daniel para criar o repositório do site, ligar o Pages (fonte: GitHub Actions) e enviar os commits de `.tmp/repos/`. O perfil vai por último, porque o README aponta para o site.
+**Publicado em 28/12/2026:** site em https://daniel-fbo.github.io (deploy pelo GitHub Actions a cada push na `main`), README do perfil e READMEs dos fixados.
+
+**Próximo passo:** OK do Daniel para encerrar a Fase 1. A Fase 2 (identidade e dial) começa com effort high, para propor as direções visuais.
 
 ## Decisões do Daniel
 
@@ -27,7 +29,6 @@
 
 ## Pendências da Fase 1
 
-- Commits prontos em `.tmp/repos/`, sem push: `conversor_epub`, `programming-study`, `structura`, `credifab-mds-2026-1`, `daniel-fbo`.
+- Daniel: fixar os 5 repositórios, pôr o site no perfil, apagar o secret `GH_TOKEN` do repositório `daniel-fbo` e revogar o token.
 - Apagar `github-readme-stats` e `personal-portfolio`: autorizado, mas falta o escopo `delete_repo` no `gh`. Não havia cópias no computador.
-- Depois de publicar o perfil, o Daniel apaga o secret `GH_TOKEN` do repositório `daniel-fbo` e revoga o token.
-- "O que aprendi" nos READMEs dos fixados: só com o texto do Daniel.
+- Os textos "O que aprendi" foram escritos a partir dos commits, a pedido do Daniel.
