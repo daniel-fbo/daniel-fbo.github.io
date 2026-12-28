@@ -200,6 +200,10 @@ export function gerarBanner(perfil, tema) {
       return `<rect class="onda${i % 2 ? " b" : ""}" x="${-w / 2}" y="${y}" width="${w}" height="${n(3.4 + i * 0.3)}" rx="2.5"/>`;
     })
     .join("");
+  const naCidade = `translate(0 ${HORIZONTE - 150}) scale(.75)`;
+  // As bolhas passam na frente da cidade e atrás da fruta. Quem resolve é a
+  // máscara #atras, que anda com a fruta: enfraquece a bolha no halo e a esconde
+  // no corpo. Onde a cidade cobre a fruta, a bolha volta a aparecer.
   // Doze bolhas. Um terço leva estrela, em posições espalhadas pela largura.
   const COM_ESTRELA = new Set([4, 6, 8, 10]);
   const bolhas = repetir(12, (_, i) => {
@@ -285,6 +289,8 @@ ${estilos.join("\n")}
 <defs>
 <clipPath id="moldura"><rect width="${LARGURA}" height="${ALTURA}" rx="16"/></clipPath>
 <clipPath id="ceu"><rect width="${LARGURA}" height="${HORIZONTE}"/></clipPath>
+<path id="morro" d="${cidade.morro}"/><path id="predios" d="${cidade.predios}"/>
+<mask id="atras" maskUnits="userSpaceOnUse" x="0" y="0" width="${LARGURA}" height="${HORIZONTE}"><rect width="${LARGURA}" height="${HORIZONTE}" fill="#fff"/><g class="arco"><circle cy="8" r="92" fill="#aaa"/><circle cy="8" r="66" fill="#666"/><g transform="translate(-46 -46) scale(1.44)"><path d="${emblema.antena}" fill="none" stroke="#000" stroke-width="2.8" stroke-linecap="round"/><path d="${emblema.fruta}"/><path d="${emblema.folha}"/></g></g><g transform="${naCidade}" fill="#fff"><use href="#morro"/><use href="#predios"/></g></mask>
 <linearGradient id="aro" x2="1" y2="1"><stop stop-color="#8ff0d8"/><stop offset=".5" stop-color="#f3a6e8"/><stop offset="1" stop-color="#8fb8ff"/></linearGradient>
 <radialGradient id="pelicula"><stop offset=".5" stop-color="#fff" stop-opacity=".04"/><stop offset="1" stop-color="#ffd9f4" stop-opacity=".3"/></radialGradient>
 </defs>
@@ -298,8 +304,8 @@ ${estilos.join("\n")}
 <g class="ceu3"><g class="onda b" stroke="currentColor" stroke-width="13" stroke-linecap="round">${nuvem(480, 156, 110)}${nuvem(1060, 160, 120)}</g></g>
 <g class="arco"><g class="fruta" fill="currentColor"><circle cy="8" r="92" opacity=".1"/><circle cy="8" r="66" opacity=".14"/></g>
 <g transform="translate(-46 -46) scale(1.44)"><path class="fruta" d="${emblema.antena}" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/>${usar("fruta", emblema.fruta)}${usar("morro", emblema.mar)}${usar("casa", emblema.folha)}</g></g>
-<g transform="translate(0 ${HORIZONTE - 150}) scale(.75)">${usar("morro", cidade.morro)}<path class="casa" d="${cidade.torre}" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="1180" cy="-5" r="3.4" fill="#ff5b4d"/>${usar("casa", cidade.predios)}<g class="luz">${cidade.janelas.map((d, i) => usar(`j${i}`, d)).join("")}</g></g>
-${bolhas}
+<g transform="${naCidade}"><use class="morro" href="#morro" fill="currentColor"/><path class="casa" d="${cidade.torre}" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="1180" cy="-5" r="3.4" fill="#ff5b4d"/><use class="casa" href="#predios" fill="currentColor"/><g class="luz">${cidade.janelas.map((d, i) => usar(`j${i}`, d)).join("")}</g></g>
+<g mask="url(#atras)">${bolhas}</g>
 </g>
 <rect class="mar" y="${HORIZONTE}" width="${LARGURA}" height="${ALTURA}" fill="currentColor"/>
 <g class="claro" fill="currentColor" opacity=".13"><g class="onda">${ondas(34)}</g><g class="onda b">${ondas(34)}</g></g>

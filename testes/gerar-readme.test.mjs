@@ -68,6 +68,11 @@ for (const tema of ["claro", "escuro"])
     const vezes = (trecho) => svg.split(trecho).length - 1;
     assert.equal(vezes('class="bolha"'), 12);
     assert.equal(vezes('class="estrela"'), 4, "um terço das bolhas");
+    assert.match(
+      svg,
+      /<mask id="atras"[^]*?<g class="arco">[^]*<g mask="url\(#atras\)"><g class="bolha"/,
+      "as bolhas ficam atrás da fruta",
+    );
     // Toda animação usada existe, e o arquivo continua leve.
     for (const [, nome] of svg.matchAll(/animation:([\w-]+) /g))
       assert.ok(svg.includes(`@keyframes ${nome}{`), nome);
