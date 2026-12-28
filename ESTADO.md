@@ -1,10 +1,10 @@
 # Estado
 
-**Fase atual:** 4 (sintetizador) e 5 (README animado), prontas localmente e sem push. Fases 1, 2 e 3 publicadas em 28/12/2026.
+**Fase atual:** todas as fases do plano (1 a 5) foram publicadas em 28/12/2026.
 
 **No ar:** https://daniel-fbo.github.io (deploy pelo GitHub Actions a cada push na `main`), README do perfil e READMEs dos fixados.
 
-**Próximo passo:** com o OK do Daniel, push do site e, depois dele, do perfil (cópia com commit local em `.tmp/daniel-fbo`). Rodar uma vez o workflow "Atualizar README" do perfil e conferir. Falta ele dizer se gostou da música e se quer a fruta mais parecida com um caqui.
+**Próximo passo:** ajustes que o Daniel pedir. Em aberto: opinião dele sobre a música, se quer a fruta mais parecida com um caqui e teste em celular de verdade, Safari e Firefox.
 
 ## Decisões do Daniel
 
