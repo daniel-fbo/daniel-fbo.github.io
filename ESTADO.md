@@ -4,8 +4,6 @@
 
 **No ar:** https://daniel-fbo.github.io (deploy pelo GitHub Actions a cada push na `main`), README do perfil e READMEs dos fixados.
 
-**Sem push:** na cena do site, as bolhas passam atrás da fruta, como no banner.
-
 **Próximo passo:** ajustes que o Daniel pedir. Em aberto: opinião dele sobre a música, se quer a fruta mais parecida com um caqui e teste em celular de verdade, Safari e Firefox.
 
 ## Decisões do Daniel
