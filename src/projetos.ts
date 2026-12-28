@@ -1,4 +1,4 @@
-import dados from "../dados/projetos.json";
+import dados from "../dados/projetos.json" with { type: "json" };
 
 export interface Projeto {
   id: string;

@@ -112,7 +112,19 @@ página (iniciar.ts) --mensagens--> thread de áudio (processador.js) --> alto-f
 
 O **analisador** separa o som em graves, médios e agudos. Os graves abrem o halo da fruta e alargam o reflexo no mar. Os médios agitam a água dentro da fruta. Médios e agudos aumentam as bolhas.
 
-## 6. Como sabemos que funciona
+## 6. O README do perfil
+
+Arquivos: `scripts/gerar-readme.mjs` e `scripts/banner.mjs`.
+
+O GitHub mostra o banner como imagem: sem JavaScript e sem arquivos externos. Por isso ele é um SVG animado só com CSS, com as fontes dentro do próprio arquivo.
+
+Nada foi desenhado à mão para ele. O script lê as paletas do CSS, a cidade e o emblema de `src/`, as estações do dial e a melodia de `dsp/musica.hpp`. As teclas acendem nas notas da música do site.
+
+São dois arquivos, e o `<picture>` escolhe pelo tema de quem visita. No tema escuro só entram as horas escuras do dia.
+
+O repositório `daniel-fbo/daniel-fbo` tem um workflow que roda toda segunda-feira: baixa este repositório, que é público, gera tudo de novo e faz um commit se algo mudou. Ele só pode escrever no próprio repositório, então não precisa de nenhuma senha extra.
+
+## 7. Como sabemos que funciona
 
 - `dsp/testes.cpp` roda sem navegador. Ele confere a afinação, o aliasing, a estabilidade do filtro, o volume parecido entre estações e que a saída nunca passa de 1.
 - `testes/som.test.mjs` compila e roda esses testes, e confere se o `.wasm` corresponde ao código atual.
@@ -126,7 +138,7 @@ g++ -std=c++20 -O2 -pthread dsp/testes.cpp -o .tmp/testes && .tmp/testes .tmp
 
 Os arquivos `.wav` ficam em `.tmp/`.
 
-## 7. Experimente
+## 8. Experimente
 
 Depois de cada mudança em `dsp/`, rode `npm run som`.
 
@@ -135,7 +147,7 @@ Depois de cada mudança em `dsp/`, rode `npm run som`.
 3. Em `musica.hpp`, zere a bateria de "Sobre" no `ARRANJO`.
 4. Em `pecas.hpp`, faça `polyblep` devolver sempre 0, rode `npm run teste` e veja qual teste falha.
 
-## 8. Perguntas que podem fazer
+## 9. Perguntas que podem fazer
 
 **Por que C++, se JavaScript também gera áudio?** O tempo por bloco é curto e fixo. O JavaScript pode parar a qualquer momento para limpar memória. O C++ sem alocação tem tempo previsível, e o mesmo código roda em testes fora do navegador.
 

@@ -1,10 +1,10 @@
 # Estado
 
-**Fase atual:** 4 (sintetizador), pronta localmente e sem push. Fases 1, 2 e 3 publicadas em 28/12/2026.
+**Fase atual:** 4 (sintetizador) e 5 (README animado), prontas localmente e sem push. Fases 1, 2 e 3 publicadas em 28/12/2026.
 
 **No ar:** https://daniel-fbo.github.io (deploy pelo GitHub Actions a cada push na `main`), README do perfil e READMEs dos fixados.
 
-**Próximo passo:** o Daniel ouve a música e testa o teclado, porque só foram feitas medições, sem escuta. Com o OK dele, push da Fase 4. Depois, Fase 5 (README animado), effort medium. Falta ele dizer se quer a fruta mais parecida com um caqui.
+**Próximo passo:** com o OK do Daniel, push do site e, depois dele, do perfil (cópia com commit local em `.tmp/daniel-fbo`). Rodar uma vez o workflow "Atualizar README" do perfil e conferir. Falta ele dizer se gostou da música e se quer a fruta mais parecida com um caqui.
 
 ## Decisões do Daniel
 
@@ -28,6 +28,7 @@
 - A cena se encerra sozinha se o aparelho não mantiver o ritmo. Nos testes, `cena = sempre` no `localStorage` aceita placa emulada.
 - Medido em Intel Iris Xe: 60 quadros por segundo em 1440x900, em 1920x1080 com densidade 2 e no tamanho de celular.
 - Defeitos de shader podem aparecer só em placa real, e não no emulador (foi o caso da moldura em volta da fruta). Conferir as capturas com `--enable-gpu --use-angle=gl-egl`.
+- README do perfil: o workflow fica no repositório `daniel-fbo` e busca os dados do site toda segunda-feira. Assim basta o token temporário dele, sem token entre repositórios.
 - O `radio.wasm` compilado fica no Git, com a impressão digital das fontes ao lado: o deploy não precisa do Emscripten, e o teste acusa se ele ficar desatualizado. Depois de mexer em `dsp/`, rode `npm run som`.
 - Um botão só, com ícone, a pedido do Daniel: tocar liga o som e a cena; pausar para os dois. Volume e teclado aparecem com o som ligado. A pausa não é lembrada entre visitas.
 - O som nunca liga sozinho, nem em visitas seguintes; só o volume é lembrado (`localStorage`, `volume`). No modo simples não há som.
@@ -42,6 +43,6 @@
 
 ## Pendências da Fase 1
 
-- Daniel: fixar os 5 repositórios, pôr o site no perfil, apagar o secret `GH_TOKEN` do repositório `daniel-fbo` e revogar o token.
+- Daniel: fixar os 5 repositórios, pôr o site no perfil. O secret `GH_TOKEN` já não existe no repositório `daniel-fbo`; confirmar se o token foi revogado.
 - Apagar `github-readme-stats` e `personal-portfolio`: autorizado, mas falta o escopo `delete_repo` no `gh`. Não havia cópias no computador.
 - Os textos "O que aprendi" foram escritos a partir dos commits, a pedido do Daniel.

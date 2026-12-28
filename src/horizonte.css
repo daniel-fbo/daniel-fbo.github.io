@@ -95,6 +95,7 @@
   --luz: #ffe07a;
   --luzes: 0.1;
   --claro: #fff4dc;
+  --tecla: var(--fruta); /* tecla soando */
   --suave: #c9dbe6;
   --margem: clamp(1.25rem, 5vw, 5rem);
   --p: 0.1;
@@ -137,6 +138,7 @@
   --mar: #0f2350;
   --fundo: #081433;
   --luzes: 0.78;
+  --tecla: #ffc14d; /* a fruta clara sumiria na tecla branca */
 }
 /* Amanhecer */
 :root[data-estacao="contato"] {
@@ -559,7 +561,7 @@ header a {
   color: #fff;
 }
 .teclado button[data-soando] {
-  background: var(--fruta);
+  background: var(--tecla);
   color: #1a1433;
 }
 .teclado button:focus-visible {

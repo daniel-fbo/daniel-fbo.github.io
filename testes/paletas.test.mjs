@@ -1,21 +1,6 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
 import { test } from "node:test";
-
-const css = readFileSync(
-  new URL("../src/horizonte.css", import.meta.url),
-  "utf8",
-);
-const cores = (bloco) =>
-  Object.fromEntries(
-    [...bloco.matchAll(/--([\w]+): (#[0-9a-f]{6});/g)].map((m) => [m[1], m[2]]),
-  );
-const base = cores(/^:root \{([^}]+)\}/m.exec(css)[1]);
-const paletas = { sobre: base };
-for (const [, id, bloco] of css.matchAll(
-  /^:root\[data-estacao="(\w+)"\] \{([^}]+)\}/gm,
-))
-  paletas[id] = { ...base, ...cores(bloco) };
+import { paletas } from "../scripts/paletas.mjs";
 
 function luminancia(hex) {
   const [r, g, b] = [1, 3, 5]

@@ -1,4 +1,4 @@
-import { secoes } from "./projetos";
+import { secoes } from "./projetos.ts";
 
 // A faixa FM japonesa clássica vai de 76 a 90 MHz.
 export const FAIXA = { inicio: 76, fim: 90 };

@@ -1,8 +1,10 @@
-// Gera o README do perfil (daniel-fbo/daniel-fbo) a partir de dados/.
-// Uso: npm run readme -- [arquivo]. Sem arquivo, grava em .tmp/perfil/README.md.
+// Gera o README do perfil (daniel-fbo/daniel-fbo) e os banners a partir de
+// dados/. Uso: npm run readme -- [pasta]. Sem pasta, grava em .tmp/perfil/.
+// Só usa o Node: o workflow do perfil roda este arquivo sem instalar nada.
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
-import { dirname, resolve } from "node:path";
+import { join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
+import { gerarBanner } from "./banner.mjs";
 
 const SECOES = [
   ["individual", "Projetos individuais"],
@@ -19,8 +21,15 @@ function linha(p) {
 
 export function gerar(perfil, { projetos }) {
   const partes = [
-    `# ${perfil.nome}`,
-    perfil.curso,
+    // O banner já traz o nome; o texto alternativo o repete para quem não vê.
+    [
+      `<a href="${perfil.site}">`,
+      "  <picture>",
+      `    <source media="(prefers-color-scheme: dark)" srcset="banner-escuro.svg">`,
+      `    <img alt="${perfil.nome}. ${perfil.curso}" src="banner-claro.svg" width="100%">`,
+      "  </picture>",
+      "</a>",
+    ].join("\n"),
     `[Site](${perfil.site}) · [LinkedIn](${perfil.linkedin}) · [E-mail](mailto:${perfil.email})`,
     "## Ferramentas",
     perfil.ferramentas.map((f) => `- **${f.nome}**: ${f.uso}`).join("\n"),
@@ -43,8 +52,11 @@ export function gerar(perfil, { projetos }) {
 if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) {
   const raiz = fileURLToPath(new URL("..", import.meta.url));
   const ler = (f) => JSON.parse(readFileSync(resolve(raiz, "dados", f)));
-  const saida = resolve(process.argv[2] ?? `${raiz}.tmp/perfil/README.md`);
-  mkdirSync(dirname(saida), { recursive: true });
-  writeFileSync(saida, gerar(ler("perfil.json"), ler("projetos.json")));
-  console.log(`README gravado em ${saida}`);
+  const pasta = resolve(process.argv[2] ?? `${raiz}.tmp/perfil`);
+  const perfil = ler("perfil.json");
+  mkdirSync(pasta, { recursive: true });
+  writeFileSync(join(pasta, "README.md"), gerar(perfil, ler("projetos.json")));
+  for (const tema of ["claro", "escuro"])
+    writeFileSync(join(pasta, `banner-${tema}.svg`), gerarBanner(perfil, tema));
+  console.log(`README e banners gravados em ${pasta}`);
 }

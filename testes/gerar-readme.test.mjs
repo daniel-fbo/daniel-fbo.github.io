@@ -1,6 +1,9 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
+import { gerarBanner, lerMusica } from "../scripts/banner.mjs";
 import { gerar } from "../scripts/gerar-readme.mjs";
+import { estacoes } from "../src/estacoes.ts";
+import { paletas } from "../scripts/paletas.mjs";
 
 const perfil = {
   nome: "Nome",
@@ -34,3 +37,38 @@ test("planejado fica separado dos feitos", () => {
   assert.match(texto, /\[\*\*Feito\*\*\]\(https:\/\/r\.com\): Resumo\. C\./);
   assert.match(texto, /ainda sem código: Futuro\./);
 });
+test("o banner traz o nome no texto alternativo e uma versão por tema", () => {
+  const texto = gerar(perfil, { projetos: [p] });
+  assert.match(texto, /alt="Nome\. Curso"/);
+  assert.match(
+    texto,
+    /prefers-color-scheme: dark\)" srcset="banner-escuro\.svg"/,
+  );
+  assert.match(texto, /src="banner-claro\.svg"/);
+});
+test("lê a música do site por inteiro", () => {
+  const { segundos, notas } = lerMusica();
+  assert.ok(Math.abs(segundos - 36.92) < 0.01);
+  assert.equal(notas.filter((x) => x.forca < 1).length, 16 * 2 * 4, "acordes");
+  assert.ok(notas.filter((x) => x.forca === 1).length > 60, "solo");
+  assert.ok(notas.every((x) => x.inicio < x.fim && x.fim <= 1));
+});
+for (const tema of ["claro", "escuro"])
+  test(`banner ${tema} funciona como imagem no GitHub`, () => {
+    const svg = gerarBanner(perfil, tema);
+    // Sem scripts nem arquivos externos: o GitHub não carrega nenhum dos dois.
+    assert.doesNotMatch(svg, /<script|<foreignObject|<image|\son\w+=/);
+    assert.doesNotMatch(
+      svg.replace("http://www.w3.org/2000/svg", ""),
+      /https?:/,
+    );
+    assert.doesNotMatch(svg, /undefined|NaN/);
+    assert.match(svg, /prefers-reduced-motion:reduce/);
+    for (const e of estacoes) assert.ok(svg.includes(`>${e.nome}<`), e.nome);
+    // Toda animação usada existe, e o arquivo continua leve.
+    for (const [, nome] of svg.matchAll(/animation:([\w-]+) /g))
+      assert.ok(svg.includes(`@keyframes ${nome}{`), nome);
+    assert.ok(svg.length < 150_000, `${svg.length} bytes`);
+    if (tema === "escuro")
+      assert.ok(!svg.includes(paletas.contato.ceu1), "sem céu claro");
+  });
