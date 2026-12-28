@@ -170,7 +170,7 @@ attribute vec4 aBolha; // x, fase, tamanho, ritmo
 uniform vec2 uTela;
 uniform float uHorizonte, uTempo;
 uniform vec3 uSom;
-varying vec2 vP;
+varying vec2 vP, vTela;
 varying float vVida, vFase, vRaio;
 void main() {
   float vida = fract(aBolha.y + uTempo * aBolha.w);
@@ -183,15 +183,32 @@ void main() {
   vFase = aBolha.y;
   vRaio = aBolha.z;
   vec2 p = centro + position.xy * 2.0 * (aBolha.z + 1.0) * (1.0 + 0.5 * uSom.y + 0.6 * uSom.z) * smoothstep(0.0, 0.12, vida);
-  gl_Position = vec4(p.x / uTela.x * 2.0 - 1.0, 1.0 - p.y / uTela.y * 2.0, 0.0, 1.0);
+  vTela = p;
+  // Logo antes do fundo e atrás de toda a cidade: o teste de profundidade diz
+  // se há prédio ou céu em cada pixel.
+  gl_Position = vec4(p.x / uTela.x * 2.0 - 1.0, 1.0 - p.y / uTela.y * 2.0, 0.99999, 1.0);
 }`;
 
 export const BOLHA_FRAG = /* glsl */ `
 precision highp float;
-varying vec2 vP;
+varying vec2 vP, vTela;
 varying float vVida, vFase, vRaio;
-uniform float uTempo;
-uniform vec3 uClaro;
+uniform float uTempo, uAtras; // uAtras: 1 quando a fruta passa na frente
+uniform vec3 uClaro, uAstro, uSom;
+uniform sampler2D uEmblema;
+// Quanto da bolha se vê: menos nos dois discos do halo, nada atrás da fruta.
+// As medidas são as mesmas do céu, em FUNDO_FRAG.
+float livre() {
+  float raio = uAstro.z * 0.5;
+  float d = length(vTela - uAstro.xy - vec2(0.0, raio * 0.28));
+  float v = mix(0.67, 1.0, smoothstep(-2.0, 2.0, d - raio * (2.0 + 0.7 * uSom.x)));
+  v = mix(0.4, v, smoothstep(-2.0, 2.0, d - raio * (1.42 + 0.32 * uSom.x)));
+  vec2 e = (vTela - uAstro.xy) / uAstro.z + 0.5;
+  vec2 dentro = step(vec2(0.0), e) * step(e, vec2(1.0));
+  vec2 lido = clamp(e, 0.0, 1.0);
+  vec4 m = texture2D(uEmblema, vec2(lido.x, 1.0 - lido.y)) * dentro.x * dentro.y;
+  return v * (1.0 - max(m.r, m.g));
+}
 void main() {
   vec2 p = vec2(vP.x, vP.y);
   float d = length(p), w = 1.2 / vRaio;
@@ -203,5 +220,5 @@ void main() {
   float a = dentro * (0.07 + 0.6 * aro * aro) * smoothstep(1.0, 0.9, vVida);
   vec3 c = mix(cor, uClaro, 0.35);
   float b = brilho * 0.85 * smoothstep(1.0, 0.9, vVida);
-  gl_FragColor = vec4(mix(c * a, uClaro, b), mix(a, 1.0, b));
+  gl_FragColor = vec4(mix(c * a, uClaro, b), mix(a, 1.0, b)) * mix(1.0, livre(), uAtras);
 }`;

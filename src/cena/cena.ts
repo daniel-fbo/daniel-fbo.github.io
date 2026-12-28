@@ -10,8 +10,10 @@ import {
   CustomBlending,
   DoubleSide,
   Float32BufferAttribute,
+  GreaterDepth,
   InstancedBufferAttribute,
   InstancedMesh,
+  LessDepth,
   LinearSRGBColorSpace,
   Matrix4,
   Mesh,
@@ -294,26 +296,34 @@ export async function criarCena(
       4,
     ),
   );
-  const bolhas = new InstancedMesh(
-    quadrado,
-    new ShaderMaterial({
-      uniforms: u,
-      vertexShader: glsl.BOLHA_VERT,
-      fragmentShader: glsl.BOLHA_FRAG,
-      transparent: true,
-      side: DoubleSide, // o eixo y da tela inverte a face
-      premultipliedAlpha: true,
-      blending: CustomBlending,
-      blendSrc: OneFactor,
-      blendDst: OneMinusSrcAlphaFactor,
-      depthTest: false,
-      depthWrite: false,
-    }),
-    TOTAL,
-  );
-  bolhas.frustumCulled = false;
-  bolhas.renderOrder = 1;
-  cena.add(bolhas);
+  // Duas passadas. Sobre o céu, a fruta e o halo ficam na frente das bolhas;
+  // sobre a cidade, que pode cobrir a fruta, elas aparecem por inteiro.
+  const bolhas = [
+    { atras: 1, onde: LessDepth },
+    { atras: 0, onde: GreaterDepth },
+  ].map(({ atras, onde }) => {
+    const malha = new InstancedMesh(
+      quadrado,
+      new ShaderMaterial({
+        uniforms: { ...u, uAtras: { value: atras } },
+        vertexShader: glsl.BOLHA_VERT,
+        fragmentShader: glsl.BOLHA_FRAG,
+        transparent: true,
+        side: DoubleSide, // o eixo y da tela inverte a face
+        premultipliedAlpha: true,
+        blending: CustomBlending,
+        blendSrc: OneFactor,
+        blendDst: OneMinusSrcAlphaFactor,
+        depthFunc: onde,
+        depthWrite: false,
+      }),
+      TOTAL,
+    );
+    malha.frustumCulled = false;
+    malha.renderOrder = 1;
+    cena.add(malha);
+    return malha;
+  });
 
   let densidade = Math.min(devicePixelRatio, 2);
   function medir() {
@@ -328,7 +338,7 @@ export async function criarCena(
     u.uHorizonte.value = ceu;
     u.uDial.value = alturaDoDial;
     u.uPasso.value = 0.75 / densidade;
-    bolhas.count = largura < 700 ? 8 : TOTAL;
+    for (const malha of bolhas) malha.count = largura < 700 ? 8 : TOTAL;
     // Quadro virtual com o horizonte no meio; a tela é um recorte dele.
     const foco = Math.min(1700, Math.max(820, largura));
     const quadro = 2 * Math.max(ceu, mar);
