@@ -3,6 +3,7 @@ dist/
 .astro/
 .tmp/
 *.local.md
-.claude/settings.local.json
+.claude/
+CLAUDE.md
 .env*
 *.local.pdf
