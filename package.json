@@ -12,6 +12,7 @@
     "formatar": "prettier --write .",
     "formato": "prettier --check .",
     "validar": "node scripts/validar-projetos.mjs",
+    "readme": "node scripts/gerar-readme.mjs",
     "teste": "node --test testes/*.test.mjs",
     "verificar": "node scripts/verificar.mjs"
   },

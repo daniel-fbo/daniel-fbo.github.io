@@ -1,0 +1,32 @@
+---
+import type { Projeto } from "../projetos";
+
+interface Props {
+  projeto: Projeto;
+}
+const { projeto: p } = Astro.props;
+const contexto = [p.disciplina, p.emGrupo && "em grupo", p.ano]
+  .filter(Boolean)
+  .join(", ");
+---
+
+<article id={p.id}>
+  <h3>{p.nome}</h3>
+  {contexto && <p class="detalhe">{contexto}</p>}
+  <p>{p.resumo}</p>
+  {p.minhaParte && (
+    <p>
+      <strong>Minha parte:</strong> {p.minhaParte}
+    </p>
+  )}
+  <p class="detalhe">
+    {p.planejado && "Tecnologias previstas: "}
+    {p.tecnologias.join(", ")}
+  </p>
+  {(p.repo || p.site) && (
+    <p>
+      {p.repo && <a href={p.repo}>Código de {p.nome}</a>}
+      {p.site && <a href={p.site}>Abrir {p.nome}</a>}
+    </p>
+  )}
+</article>

@@ -1,0 +1,55 @@
+---
+import "../estilo.css";
+import { secoes } from "../projetos";
+
+interface Props {
+  titulo?: string;
+  descricao: string;
+}
+const { titulo, descricao } = Astro.props;
+const tituloCompleto = titulo ? `${titulo} | Daniel Filipe` : "Daniel Filipe";
+const links = [
+  { url: "/", nome: "Sobre" },
+  ...secoes.map((s) => ({ url: `/${s.id}/`, nome: s.curto })),
+  { url: "/contato/", nome: "Contato" },
+];
+const atual = Astro.url.pathname.replace(/\/?$/, "/");
+---
+
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={descricao} />
+    <meta property="og:title" content={tituloCompleto} />
+    <meta property="og:description" content={descricao} />
+    <link rel="canonical" href={new URL(atual, Astro.site)} />
+    <link rel="icon" href="data:," />
+    <title>{tituloCompleto}</title>
+  </head>
+  <body>
+    <a class="pular" href="#conteudo">
+      Ir para o conteúdo
+    </a>
+    <header>
+      <nav aria-label="Principal">
+        <ul>
+          {links.map((l) => (
+            <li>
+              <a
+                href={l.url}
+                aria-current={l.url === atual ? "page" : undefined}
+              >
+                {l.nome}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </header>
+    <main id="conteudo" tabindex="-1">
+      <slot />
+    </main>
+  </body>
+</html>

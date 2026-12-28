@@ -1,0 +1,34 @@
+---
+import Projeto from "../components/Projeto.astro";
+import Base from "../layouts/Base.astro";
+import { secoes } from "../projetos";
+
+export function getStaticPaths() {
+  return secoes.map((s) => ({ params: { secao: s.id }, props: { secao: s } }));
+}
+const { secao } = Astro.props;
+const feitos = secao.projetos.filter((p) => !p.planejado);
+const planejados = secao.projetos.filter((p) => p.planejado);
+---
+
+<Base titulo={secao.titulo} descricao={secao.descricao}>
+  <h1>{secao.titulo}</h1>
+  <p>{secao.descricao}</p>
+  {feitos.length > 0 && (
+    <section aria-labelledby="feitos">
+      <h2 id="feitos">Projetos com código</h2>
+      {feitos.map((p) => (
+        <Projeto projeto={p} />
+      ))}
+    </section>
+  )}
+  {planejados.length > 0 && (
+    <section aria-labelledby="planejados">
+      <h2 id="planejados">Planejados</h2>
+      <p>Ideias definidas, ainda sem código.</p>
+      {planejados.map((p) => (
+        <Projeto projeto={p} />
+      ))}
+    </section>
+  )}
+</Base>

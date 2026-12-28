@@ -41,6 +41,13 @@ test("trabalho em grupo exige minhaParte", () => {
 test("recusa link sem https", () => {
   assert.match(erros({ ...base, repo: "http://a.com" }), /https/);
 });
+test("planejado é booleano e não parece pronto", () => {
+  const planejado = { ...base, planejado: true };
+  assert.equal(erros(planejado), "");
+  assert.match(erros({ ...base, planejado: "sim" }), /true ou false/);
+  assert.match(erros({ ...planejado, destaque: true }), /planejado/);
+  assert.match(erros({ ...planejado, site: "https://a.com" }), /planejado/);
+});
 test("limita os destaques a 6", () => {
   const sete = Array.from({ length: 7 }, (_, i) => ({
     ...base,

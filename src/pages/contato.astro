@@ -1,0 +1,22 @@
+---
+import perfil from "../../dados/perfil.json";
+import Base from "../layouts/Base.astro";
+---
+
+<Base titulo="Contato" descricao="E-mail, GitHub e LinkedIn de Daniel Filipe.">
+  <h1>Contato</h1>
+  <ul>
+    <li>
+      E-mail: <a href={`mailto:${perfil.email}`}>{perfil.email}</a>
+    </li>
+    <li>
+      <a href={perfil.github}>GitHub</a>
+    </li>
+    <li>
+      <a href={perfil.linkedin}>LinkedIn</a>
+    </li>
+    <li>
+      <a href="/curriculo.pdf">Currículo (PDF)</a>
+    </li>
+  </ul>
+</Base>

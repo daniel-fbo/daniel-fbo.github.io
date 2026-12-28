@@ -16,6 +16,7 @@ const CAMPOS = [
   "emGrupo",
   "minhaParte",
   "destaque",
+  "planejado",
 ];
 
 const texto = (v) => typeof v === "string" && v.trim() !== "";
@@ -48,9 +49,11 @@ export function validar(dados) {
         erro(`"${c}" deve ser um endereço https`);
     if (p.ano !== undefined && !Number.isInteger(p.ano))
       erro('"ano" deve ser um número inteiro');
-    for (const c of ["emGrupo", "destaque"])
+    for (const c of ["emGrupo", "destaque", "planejado"])
       if (p[c] !== undefined && typeof p[c] !== "boolean")
         erro(`"${c}" deve ser true ou false`);
+    if (p.planejado && (p.destaque || p.site))
+      erro('projeto planejado não pode ter "destaque" nem "site"');
     if (p.categoria === "academico" && !texto(p.disciplina))
       erro('projeto acadêmico precisa de "disciplina"');
     if (p.categoria === "individual" && p.emGrupo)

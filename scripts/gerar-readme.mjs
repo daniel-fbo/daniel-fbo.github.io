@@ -1,0 +1,50 @@
+// Gera o README do perfil (daniel-fbo/daniel-fbo) a partir de dados/.
+// Uso: npm run readme -- [arquivo]. Sem arquivo, grava em .tmp/perfil/README.md.
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { dirname, resolve } from "node:path";
+import { fileURLToPath, pathToFileURL } from "node:url";
+
+const SECOES = [
+  ["individual", "Projetos individuais"],
+  ["coletivo", "Projetos coletivos"],
+  ["academico", "Projetos acadêmicos"],
+];
+
+function linha(p) {
+  const nome = p.repo ? `[**${p.nome}**](${p.repo})` : `**${p.nome}**`;
+  const contexto = [p.disciplina, p.emGrupo && "em grupo"].filter(Boolean);
+  const sufixo = contexto.length ? ` (${contexto.join(", ")})` : "";
+  return `- ${nome}${sufixo}: ${p.resumo} ${p.tecnologias.join(", ")}.`;
+}
+
+export function gerar(perfil, { projetos }) {
+  const partes = [
+    `# ${perfil.nome}`,
+    perfil.curso,
+    `[Site](${perfil.site}) · [LinkedIn](${perfil.linkedin}) · [E-mail](mailto:${perfil.email})`,
+    "## Ferramentas",
+    perfil.ferramentas.map((f) => `- **${f.nome}**: ${f.uso}`).join("\n"),
+  ];
+  for (const [categoria, titulo] of SECOES) {
+    const lista = projetos.filter((p) => p.categoria === categoria);
+    if (!lista.length) continue;
+    partes.push(`## ${titulo}`);
+    const feitos = lista.filter((p) => !p.planejado);
+    const planejados = lista.filter((p) => p.planejado);
+    if (feitos.length) partes.push(feitos.map(linha).join("\n"));
+    if (planejados.length)
+      partes.push(
+        `Planejados, ainda sem código: ${planejados.map((p) => p.nome).join(", ")}.`,
+      );
+  }
+  return partes.join("\n\n") + "\n";
+}
+
+if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) {
+  const raiz = fileURLToPath(new URL("..", import.meta.url));
+  const ler = (f) => JSON.parse(readFileSync(resolve(raiz, "dados", f)));
+  const saida = resolve(process.argv[2] ?? `${raiz}.tmp/perfil/README.md`);
+  mkdirSync(dirname(saida), { recursive: true });
+  writeFileSync(saida, gerar(ler("perfil.json"), ler("projetos.json")));
+  console.log(`README gravado em ${saida}`);
+}

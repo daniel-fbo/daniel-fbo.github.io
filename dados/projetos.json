@@ -1,1 +1,178 @@
-{ "projetos": [] }
+{
+  "projetos": [
+    {
+      "id": "conversor-epub",
+      "nome": "Conversor EPUB",
+      "categoria": "individual",
+      "resumo": "Ferramenta de linha de comando que junta os capítulos de um mangá em um EPUB por volume, no formato do Kindle.",
+      "tecnologias": ["Python", "Pillow"],
+      "repo": "https://github.com/daniel-fbo/conversor_epub",
+      "destaque": true
+    },
+    {
+      "id": "ps-cjr",
+      "nome": "Pergunte à Foca e página de apresentação",
+      "categoria": "individual",
+      "resumo": "Duas páginas sem framework, feitas para o processo seletivo da CJR a partir dos tutoriais da empresa.",
+      "tecnologias": ["HTML", "CSS", "JavaScript"],
+      "repo": "https://github.com/daniel-fbo/ps-cjr",
+      "ano": 2026
+    },
+    {
+      "id": "mini-cas",
+      "nome": "Mini CAS",
+      "categoria": "individual",
+      "resumo": "Sistema de álgebra computacional: aritmética exata, teoria dos números, polinômios e grupos de permutação.",
+      "tecnologias": ["C++", "WebAssembly"],
+      "planejado": true
+    },
+    {
+      "id": "srs-api",
+      "nome": "SRS API",
+      "categoria": "individual",
+      "resumo": "API REST de repetição espaçada para flashcards, com agendamento FSRS e SM-2.",
+      "tecnologias": ["Java", "Spring"],
+      "planejado": true
+    },
+    {
+      "id": "algebra-visualizer",
+      "nome": "Algebra Visualizer",
+      "categoria": "individual",
+      "resumo": "Visualizador web de álgebra abstrata: tabelas e grafos de Cayley, subgrupos e simetrias.",
+      "tecnologias": ["TypeScript", "React", "WebAssembly"],
+      "planejado": true
+    },
+    {
+      "id": "organum",
+      "nome": "Organum",
+      "categoria": "individual",
+      "resumo": "Aplicativo de organização pessoal: tarefas, estudos e rotina.",
+      "tecnologias": ["Kotlin", "Android"],
+      "planejado": true
+    },
+    {
+      "id": "papytron",
+      "nome": "Papytron",
+      "categoria": "individual",
+      "resumo": "Pedra, papel e tesoura no navegador, com as regras validadas no servidor.",
+      "tecnologias": ["Java", "TypeScript"],
+      "planejado": true
+    },
+    {
+      "id": "khalix",
+      "nome": "Khalix",
+      "categoria": "individual",
+      "resumo": "Calculadora desktop com avaliação de expressões completas.",
+      "tecnologias": ["Python", "JavaScript"],
+      "planejado": true
+    },
+    {
+      "id": "mini-c",
+      "nome": "Mini-C",
+      "categoria": "academico",
+      "resumo": "Interpretador para um subconjunto da linguagem C, com 28 casos de teste automatizados.",
+      "tecnologias": ["C", "Flex", "Bison", "Make"],
+      "repo": "https://github.com/daniel-fbo/grupo13-compiladores-2026-2",
+      "ano": 2026,
+      "disciplina": "Compiladores 1",
+      "emGrupo": true,
+      "minhaParte": "Liderei a equipe de 4 pessoas e coordenei as sprints e a integração entre as fases do interpretador.",
+      "destaque": true
+    },
+    {
+      "id": "structura",
+      "nome": "Structura",
+      "categoria": "academico",
+      "resumo": "Detector de similaridade entre dois textos, pela estrutura das frases ou pelo sentido.",
+      "tecnologias": ["Python", "FastAPI", "JavaScript"],
+      "repo": "https://github.com/daniel-fbo/structura",
+      "ano": 2026,
+      "disciplina": "Projeto de Algoritmos",
+      "emGrupo": true,
+      "minhaParte": "Metade do trabalho, em dupla, com foco na análise estrutural e na interface.",
+      "destaque": true
+    },
+    {
+      "id": "nightfall-looter",
+      "nome": "Nightfall Looter",
+      "categoria": "academico",
+      "resumo": "Jogo 2D sobre algoritmos gulosos: mochila, troco e código de Huffman.",
+      "tecnologias": ["Python", "Pygame", "Pytest"],
+      "repo": "https://github.com/daniel-fbo/nightfall-looter",
+      "ano": 2026,
+      "disciplina": "Projeto de Algoritmos",
+      "emGrupo": true,
+      "minhaParte": "Metade do trabalho, em dupla, incluindo os algoritmos gulosos e os testes deles.",
+      "destaque": true
+    },
+    {
+      "id": "algoritmica",
+      "nome": "Algoritmica",
+      "categoria": "academico",
+      "resumo": "Minigames para aprender algoritmos de grafos: Dijkstra e Kruskal.",
+      "tecnologias": ["Python", "FastAPI", "JavaScript"],
+      "repo": "https://github.com/daniel-fbo/algoritmica",
+      "ano": 2026,
+      "disciplina": "Projeto de Algoritmos",
+      "emGrupo": true,
+      "minhaParte": "Metade do trabalho, em dupla, incluindo o minigame de Kruskal."
+    },
+    {
+      "id": "credifab",
+      "nome": "Credifab",
+      "categoria": "academico",
+      "resumo": "Plataforma de gestão financeira para microempresas, com fluxo de caixa e simulações de crédito.",
+      "tecnologias": ["Python", "Flask", "PostgreSQL", "React", "Pytest"],
+      "repo": "https://github.com/daniel-fbo/credifab-mds-2026-1",
+      "ano": 2026,
+      "disciplina": "Métodos de Desenvolvimento de Software",
+      "emGrupo": true,
+      "minhaParte": "Testes com Pytest, medição de cobertura e documentação.",
+      "destaque": true
+    },
+    {
+      "id": "diagrama-bifurcacao",
+      "nome": "Diagrama de bifurcação",
+      "categoria": "academico",
+      "resumo": "Diagrama de bifurcação do mapa logístico, em um notebook.",
+      "tecnologias": ["Python", "NumPy", "Matplotlib"],
+      "repo": "https://github.com/daniel-fbo/diagrama-bifurcacao",
+      "ano": 2026,
+      "disciplina": "Métodos Numéricos para Engenharia"
+    },
+    {
+      "id": "cadastro-listas-encadeadas",
+      "nome": "Cadastro com listas encadeadas",
+      "categoria": "academico",
+      "resumo": "Programa de terminal para clientes, produtos e compras, com listas encadeadas e memória alocada à mão.",
+      "tecnologias": ["C", "Make"],
+      "repo": "https://github.com/daniel-fbo/trabalho-ed1-2025-4",
+      "ano": 2026,
+      "disciplina": "Estruturas de Dados 1",
+      "emGrupo": true,
+      "minhaParte": "Em dupla: a maior parte dos cadastros de clientes e produtos, com as telas, e a liberação de memória."
+    },
+    {
+      "id": "xadrez",
+      "nome": "Xadrez",
+      "categoria": "academico",
+      "resumo": "Jogo de xadrez no navegador, com partidas ranqueadas.",
+      "tecnologias": ["Python", "Bottle", "CSS"],
+      "repo": "https://github.com/daniel-fbo/chess-game-oo-epf",
+      "ano": 2025,
+      "disciplina": "Programação Orientada a Objetos",
+      "emGrupo": true,
+      "minhaParte": "Em trio: front-end, controllers e integração."
+    },
+    {
+      "id": "rh-diac",
+      "nome": "RH DIAC",
+      "categoria": "academico",
+      "resumo": "Programa de cadastro de candidatos a vagas, com interface gráfica e banco de dados.",
+      "tecnologias": ["C", "GTK", "SQL"],
+      "repo": "https://github.com/daniel-fbo/pf-apc-2025-1",
+      "ano": 2025,
+      "disciplina": "Algoritmos e Programação de Computadores"
+    }
+  ]
+}

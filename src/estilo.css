@@ -1,0 +1,67 @@
+/* Modo simples: só texto. A identidade visual entra na Fase 2. */
+:root {
+  color-scheme: light dark;
+  --fundo: light-dark(#fff, #14161a);
+  --texto: light-dark(#1b1d21, #e8e8ea);
+  --suave: light-dark(#53575f, #a9adb6);
+  --link: light-dark(#0b57a4, #8fc1ff);
+}
+body {
+  margin: 0 auto;
+  padding: 1rem 1.25rem 4rem;
+  max-width: 42rem;
+  background: var(--fundo);
+  color: var(--texto);
+  font:
+    1.0625rem/1.6 system-ui,
+    sans-serif;
+  overflow-wrap: break-word;
+}
+a {
+  color: var(--link);
+}
+nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+nav a {
+  display: inline-block;
+  padding: 0.6rem 0;
+}
+nav a[aria-current] {
+  color: inherit;
+  font-weight: 600;
+  text-decoration: none;
+}
+h1,
+h2,
+h3 {
+  line-height: 1.25;
+}
+h2 {
+  margin-top: 2.5rem;
+}
+h3 {
+  margin: 1.75rem 0 0;
+}
+article p {
+  margin: 0.35rem 0;
+}
+.detalhe {
+  color: var(--suave);
+  font-size: 0.95rem;
+}
+main:focus {
+  outline: none;
+}
+.pular {
+  position: absolute;
+  left: -100vw;
+}
+.pular:focus {
+  position: static;
+}

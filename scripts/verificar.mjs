@@ -6,6 +6,7 @@ import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { gzipSync } from "node:zlib";
 import { preview } from "astro";
+import configAstro from "../astro.config.mjs";
 import lighthouse, { desktopConfig } from "lighthouse";
 import puppeteer from "puppeteer-core";
 
@@ -53,6 +54,8 @@ const noDist = (caminho) => {
 };
 
 // Orçamento e links
+// Endereços do próprio site valem pelo build: a página pode não estar no ar.
+const proprio = new URL(configAstro.site).host;
 const externos = new Set();
 for (const { url, html } of paginas) {
   const kb = { js: 0, css: 0, html: gzipSync(html).length / 1024 };
@@ -64,7 +67,7 @@ for (const { url, html } of paginas) {
       endereco.replaceAll("&amp;", "&"),
       `https://local${url}`,
     );
-    if (alvo.host !== "local") {
+    if (alvo.host !== "local" && alvo.host !== proprio) {
       externos.add(alvo.href.split("#")[0]);
       continue;
     }
@@ -108,35 +111,35 @@ const servidor = await preview({
 });
 const navegador = await puppeteer.launch({
   executablePath: process.env.CHROMIUM ?? "/usr/bin/chromium",
+  protocolTimeout: 30000,
 });
 try {
   const base = `http://localhost:${servidor.port}`;
-  await Promise.all([
-    conferirExternos,
-    ...paginas.flatMap(({ url }) =>
-      Object.entries(TELAS).map(async ([tela, [width, height]]) => {
-        const aba = await navegador.newPage();
-        const erros = [];
-        aba.on("pageerror", (e) => erros.push(e.message));
-        aba.on("console", (m) => m.type() === "error" && erros.push(m.text()));
-        await aba.setViewport({ width, height, isMobile: tela === "celular" });
-        await aba.goto(base + url, { waitUntil: "load" });
-        // Compara com a tela, não com innerWidth, que cresce com o conteúdo.
-        const sobra = await aba.evaluate(
-          (largura) => document.documentElement.scrollWidth - largura,
-          width,
-        );
-        if (sobra > 0) erros.push(`rolagem horizontal de ${sobra}px`);
-        const nome = url.replaceAll("/", "_").replace(/^_|_$/g, "") || "inicio";
-        await aba.screenshot({
-          path: join(saida, `${nome}-${tela}.png`),
-          fullPage: true,
-        });
-        await aba.close();
-        relatar(`tela ${url} ${tela}`, !erros.length, erros.join("; "));
-      }),
-    ),
-  ]);
+  // Uma aba por vez: capturas simultâneas travam o Chromium.
+  for (const { url } of paginas) {
+    for (const [tela, [width, height]] of Object.entries(TELAS)) {
+      const aba = await navegador.newPage();
+      const erros = [];
+      aba.on("pageerror", (e) => erros.push(e.message));
+      aba.on("console", (m) => m.type() === "error" && erros.push(m.text()));
+      await aba.setViewport({ width, height, isMobile: tela === "celular" });
+      await aba.goto(base + url, { waitUntil: "load" });
+      // Compara com a tela, não com innerWidth, que cresce com o conteúdo.
+      const sobra = await aba.evaluate(
+        (largura) => document.documentElement.scrollWidth - largura,
+        width,
+      );
+      if (sobra > 0) erros.push(`rolagem horizontal de ${sobra}px`);
+      const nome = url.replaceAll("/", "_").replace(/^_|_$/g, "") || "inicio";
+      await aba.screenshot({
+        path: join(saida, `${nome}-${tela}.png`),
+        fullPage: true,
+      });
+      await aba.close();
+      relatar(`tela ${url} ${tela}`, !erros.length, erros.join("; "));
+    }
+  }
+  await conferirExternos;
 
   // Um por vez: medições simultâneas distorcem a nota de desempenho.
   const porta = Number(new URL(navegador.wsEndpoint()).port);
