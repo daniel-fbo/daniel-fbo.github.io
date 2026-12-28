@@ -1,0 +1,5 @@
+dist/
+.astro/
+.tmp/
+package-lock.json
+*.local.md
