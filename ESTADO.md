@@ -1,10 +1,10 @@
 # Estado
 
-**Fase atual:** 1 (conteúdo e modo simples), effort medium. A Fase 0 foi aprovada em 28/12/2026.
+**Fase atual:** 2 (identidade e dial). A Fase 1 foi aprovada em 28/12/2026.
 
 **Publicado em 28/12/2026:** site em https://daniel-fbo.github.io (deploy pelo GitHub Actions a cada push na `main`), README do perfil e READMEs dos fixados.
 
-**Próximo passo:** OK do Daniel para encerrar a Fase 1. A Fase 2 (identidade e dial) começa com effort high, para propor as direções visuais.
+**Próximo passo:** o Daniel escolhe entre as maquetes `.tmp/mockups/a-receiver.html` e `.tmp/mockups/b-horizonte.html`. Depois, registrar paleta, fontes e emblema na skill `identidade` e implementar com effort medium.
 
 ## Decisões do Daniel
 
