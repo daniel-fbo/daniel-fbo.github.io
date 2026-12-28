@@ -1,5 +1,7 @@
 /* Modo simples: só texto. A identidade visual entra na Fase 2. */
+/* Todos os tamanhos partem daqui: 112% do padrão do navegador. */
 :root {
+  font-size: 112%;
   color-scheme: light dark;
   --fundo: light-dark(#fff, #14161a);
   --texto: light-dark(#1b1d21, #e8e8ea);

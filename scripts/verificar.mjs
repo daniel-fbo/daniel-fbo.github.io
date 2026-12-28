@@ -9,13 +9,17 @@ import { preview } from "astro";
 import configAstro from "../astro.config.mjs";
 import lighthouse, { desktopConfig } from "lighthouse";
 import puppeteer from "puppeteer-core";
+import { testarCena } from "./testar-cena.mjs";
 import { testarDial } from "./testar-dial.mjs";
 
 const raiz = fileURLToPath(new URL("..", import.meta.url));
 const dist = join(raiz, "dist");
 const saida = join(raiz, ".tmp/verificar");
 const LIMITE_KB = { js: 30, css: 20, html: 30 }; // gzip, por página
+const LIMITE_CENA_KB = 170; // Three.js e shaders, baixados depois do conteúdo
 const NOTA_MINIMA = { performance: 90, accessibility: 90 };
+const NOTA_COM_CENA = { performance: 80, accessibility: 90 };
+const CHROMIUM = process.env.CHROMIUM ?? "/usr/bin/chromium";
 const TELAS = { desktop: [1440, 900], celular: [390, 844] };
 
 let falhou = false;
@@ -100,6 +104,11 @@ for (const { url, html } of paginas) {
     resumo.join(", "),
   );
 }
+for (const f of readdirSync(join(dist, "_astro")))
+  if (/^cena\..*\.js$/.test(f)) {
+    const kb = gzipSync(readFileSync(join(dist, "_astro", f))).length / 1024;
+    relatar("orçamento da cena", kb <= LIMITE_CENA_KB, `${kb.toFixed(1)} KB`);
+  }
 const conferirExternos = Promise.all(
   [...externos].map(async (url) => {
     try {
@@ -124,11 +133,17 @@ const servidor = await preview({
   server: { port: 4329 },
 });
 const navegador = await puppeteer.launch({
-  executablePath: process.env.CHROMIUM ?? "/usr/bin/chromium",
+  executablePath: CHROMIUM,
   protocolTimeout: 30000,
 });
 try {
   const base = `http://localhost:${servidor.port}`;
+  // Em navegador próprio, ao mesmo tempo que as capturas.
+  const conferirCena = testarCena(base, CHROMIUM).then(
+    () => relatar("cena", true),
+    (e) => relatar("cena", false, e.message),
+  );
+
   // Uma aba por vez: capturas simultâneas travam o Chromium.
   for (const { url } of paginas) {
     for (const [tela, [width, height]] of Object.entries(TELAS)) {
@@ -161,37 +176,60 @@ try {
       relatar(`dial ${tela}`, false, e.message);
     }
   }
-  await conferirExternos;
+  await Promise.all([conferirExternos, conferirCena]);
 
   // Um por vez: medições simultâneas distorcem a nota de desempenho.
-  const porta = Number(new URL(navegador.wsEndpoint()).port);
-  const alvos = process.argv.includes("--todas")
-    ? paginas
-    : paginas.filter((p) => ["/", "/simples/"].includes(p.url));
-  for (const { url } of alvos) {
+  async function medir(url, instancia, minimas, extra = {}, rotulo = "") {
     for (const [tela, config] of [
-      ["celular", undefined],
+      // Primeiro o desktop: na primeira medição de um navegador, o próprio
+      // Lighthouse ocupa 0,7 s, que no celular simulado pesariam na nota.
       ["desktop", desktopConfig],
+      ["celular", undefined],
     ]) {
       const { lhr } = await lighthouse(
         base + url,
         {
-          port: porta,
+          port: Number(new URL(instancia.wsEndpoint()).port),
           logLevel: "error",
-          onlyCategories: Object.keys(NOTA_MINIMA),
+          onlyCategories: Object.keys(minimas),
+          ...extra,
         },
         config,
       );
-      const notas = Object.entries(NOTA_MINIMA).map(([c, minimo]) => {
+      const notas = Object.entries(minimas).map(([c, minimo]) => {
         const nota = Math.round((lhr.categories[c].score ?? 0) * 100);
         return { c, nota, ok: nota >= minimo };
       });
       relatar(
-        `lighthouse ${url} ${tela}`,
+        `lighthouse ${url} ${tela}${rotulo}`,
         notas.every((n) => n.ok),
         notas.map((n) => `${n.c} ${n.nota}`).join(", "),
       );
     }
+  }
+  const alvos = process.argv.includes("--todas")
+    ? paginas
+    : paginas.filter((p) => ["/", "/simples/"].includes(p.url));
+  for (const { url } of alvos) await medir(url, navegador, NOTA_MINIMA);
+
+  // Com a cena ligada, na placa de vídeo deste computador.
+  const comPlaca = await puppeteer.launch({
+    executablePath: CHROMIUM,
+    protocolTimeout: 30000,
+    args: ["--enable-gpu", "--use-angle=gl-egl", "--ignore-gpu-blocklist"],
+  });
+  try {
+    const aba = await comPlaca.newPage();
+    await aba.goto(base, { waitUntil: "load" });
+    const viva = await aba
+      .waitForSelector(".cena[data-viva]", { timeout: 8000 })
+      .then(() => true)
+      .catch(() => false);
+    await aba.close();
+    if (viva) await medir("/", comPlaca, NOTA_COM_CENA, {}, " com cena");
+    else console.log("pulado lighthouse com cena: sem placa de vídeo");
+  } finally {
+    await comPlaca.close();
   }
 } finally {
   await navegador.close();

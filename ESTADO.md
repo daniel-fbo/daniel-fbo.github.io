@@ -1,10 +1,10 @@
 # Estado
 
-**Fase atual:** 2 (identidade e dial). A Fase 1 foi aprovada em 28/12/2026.
+**Fase atual:** 3 (cena em tempo real), pronta localmente. A Fase 2 foi aprovada em 28/12/2026.
 
 **Publicado em 28/12/2026:** site em https://daniel-fbo.github.io (deploy pelo GitHub Actions a cada push na `main`), README do perfil e READMEs dos fixados.
 
-**Próximo passo:** o Daniel testa a Fase 2 localmente e autoriza o push. Depois, Fase 3 (cena em tempo real), effort medium.
+**Próximo passo:** o Daniel testa a cena e autoriza o push das Fases 2 e 3. Depois, Fase 4 (sintetizador em C++ e WebAssembly), effort high.
 
 ## Decisões do Daniel
 
@@ -24,6 +24,9 @@
 - Dois modos com o mesmo conteúdo (`src/components/Conteudo.astro`): completo em `/` e só texto em `/simples/`, com endereço canônico no completo.
 - `ClientRouter` do Astro no modo completo: a cena e o dial persistem entre as páginas. Isso prepara o canvas da Fase 3 e o som da Fase 4, que não pode cortar.
 - Durante a transição, o Chromium entrega os toques ao `<html>`; por isso o dial detecta o arrasto pela posição.
+- Three.js 0.188.0, em arquivo separado (140 KB), baixado depois do conteúdo. A cena não entra com movimento reduzido, economia de dados, sem WebGL 2 ou com placa emulada; aí fica o SVG.
+- A cena se encerra sozinha se o aparelho não mantiver o ritmo. Botão de pausa com a escolha guardada em `localStorage` (`cena`). O valor `sempre` força a cena e serve só aos testes.
+- Medido em Intel Iris Xe: 60 quadros por segundo em 1440x900, em 1920x1080 com densidade 2 e no tamanho de celular.
 - "Ligar som" só entra na Fase 4, quando funcionar.
 - Capturas de tela com várias abas em paralelo travam o Chromium: uma por vez.
 - Astro 7.5.3 e Node 22.24.0, instalado pelo nvm.

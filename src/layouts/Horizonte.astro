@@ -43,16 +43,23 @@ const { estacao } = Astro.props;
         Modo simples
       </a>
     </header>
-    <div
-      class="cena"
-      aria-hidden="true"
-      transition:persist="cena"
-      transition:animate="none"
-    >
+    <div class="cena" transition:persist="cena" transition:animate="none">
       <div class="astro">
         <Emblema />
       </div>
       <Cidade />
+      <button
+        class="pausa"
+        type="button"
+        aria-label="Pausar animação"
+        title="Pausar animação"
+        hidden
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path class="i-pausar" d="M6 4h4v16H6zM14 4h4v16h-4z"></path>
+          <path class="i-tocar" d="M7 4l13 8-13 8z"></path>
+        </svg>
+      </button>
     </div>
     <div class="horizonte" transition:persist="dial" transition:animate="none">
       <Dial atual={estacao} />
@@ -71,6 +78,7 @@ const { estacao } = Astro.props;
     </main>
     <script>
       import "../dial";
+      import "../cena/iniciar";
     </script>
   </body>
 </html>

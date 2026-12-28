@@ -146,8 +146,10 @@
 ::after {
   box-sizing: border-box;
 }
+/* Todos os tamanhos partem daqui: 112% do padrão do navegador. */
 html {
   background: var(--fundo);
+  font-size: 112%;
 }
 body {
   min-height: 100vh;
@@ -183,7 +185,7 @@ h2,
   line-height: 1.25;
 }
 h1 {
-  font-size: clamp(1.6rem, 1.35rem + 1vw, 2.1rem);
+  font-size: clamp(1.6rem, 1.35rem + 1.12vw, 2.1rem);
 }
 h2 {
   font-size: 1.25rem;
@@ -308,6 +310,61 @@ header a {
   fill: var(--morro);
 }
 
+/* Cena em WebGL: cobre o céu e avança sobre o mar. O desenho estático fica
+   por baixo e volta se ela falhar. A fruta segue no layout, invisível, porque
+   a cena lê a posição dela. */
+.cena canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+}
+.cena[data-viva] {
+  overflow: visible;
+}
+.cena[data-viva] .cidade {
+  display: none;
+}
+.cena[data-viva] .astro {
+  visibility: hidden;
+}
+.cena[data-viva] ~ .horizonte .reflexo {
+  display: none;
+}
+.pausa {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  right: calc(var(--margem) - 0.7rem);
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--nome);
+  cursor: pointer;
+}
+.pausa[hidden] {
+  display: none;
+}
+.pausa:focus-visible {
+  outline-color: var(--nome);
+}
+.pausa svg {
+  width: 1.25rem;
+  fill: currentColor;
+}
+.pausa .i-tocar,
+.pausa[data-pausada] .i-pausar {
+  display: none;
+}
+.pausa[data-pausada] .i-tocar {
+  display: inline;
+}
+
 /* Dial */
 .dial {
   position: relative;
@@ -340,7 +397,8 @@ header a {
   position: absolute;
   top: 1.45rem;
   left: 50%;
-  padding: 0 0.25rem;
+  padding: 0 0.4rem;
+  border-radius: 1rem;
   transform: translateX(-50%);
   background: var(--mar);
   font-size: 0.875rem;
@@ -393,7 +451,7 @@ header a {
   top: -3px;
   left: calc(100% * var(--p));
   width: 5px;
-  height: 2.1rem;
+  height: 1.5rem; /* termina antes dos números */
   margin-left: -2.5px;
   border-radius: 0 0 5px 5px;
   background: var(--fruta);
@@ -419,6 +477,7 @@ header a {
 
 /* Conteúdo */
 main {
+  position: relative;
   max-width: 76rem;
   padding: 2rem var(--margem) 5rem;
 }
@@ -538,6 +597,12 @@ article p {
   }
 }
 @media (max-width: 56rem) {
+  header {
+    gap: 0 0.4rem;
+  }
+  .marca .emblema {
+    width: 2.1rem;
+  }
   header p {
     order: 1;
     width: 100%;
