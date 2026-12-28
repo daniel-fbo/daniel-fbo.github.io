@@ -29,6 +29,9 @@ async function abrir(navegador, url, { lembrete, reduzido, tela } = {}) {
   return { aba, contexto, erros, arquivos };
 }
 
+const rotulo = (aba) =>
+  aba.$eval(".tocar", (b) => b.checkVisibility() && b.ariaLabel);
+
 async function semCena(navegador, url, opcoes) {
   const { aba, contexto, erros, arquivos } = await abrir(
     navegador,
@@ -42,7 +45,7 @@ async function semCena(navegador, url, opcoes) {
     "o Three.js não deveria ser baixado",
   );
   assert.ok(await aba.$eval(".cidade", (e) => e.checkVisibility()));
-  assert.ok(await aba.$eval(".pausa", (e) => e.hidden));
+  assert.equal(await rotulo(aba), "Ligar som", "o botão serve só ao som");
   assert.deepEqual(erros, []);
   await contexto.close();
 }
@@ -123,7 +126,11 @@ export async function testarCena(base, executablePath) {
   const navegador = await puppeteer.launch({
     executablePath,
     protocolTimeout: 30000,
-    args: ["--enable-unsafe-swiftshader", "--use-angle=swiftshader"],
+    args: [
+      "--mute-audio",
+      "--enable-unsafe-swiftshader",
+      "--use-angle=swiftshader",
+    ],
   });
   try {
     await semCena(navegador, base, { reduzido: true, lembrete: "sempre" });
@@ -155,25 +162,28 @@ export async function testarCena(base, executablePath) {
       );
     }
 
-    // Pausa: nenhum quadro novo, e a escolha é lembrada.
+    // Um botão só: o primeiro clique liga o som, e o segundo para tudo.
     const quadrosEm = async (ms) => {
       const antes = await aba.evaluate(() => window.quadros);
       await dormir(ms);
       return (await aba.evaluate(() => window.quadros)) - antes;
     };
     assert.ok((await quadrosEm(500)) > 2, "a cena se move");
-    await aba.click(".pausa");
+    const alternar = async (esperado) => {
+      await aba.click(".tocar");
+      await aba.waitForFunction(
+        (r) => document.querySelector(".tocar").ariaLabel === r,
+        { timeout: 8000 },
+        esperado,
+      );
+    };
+    assert.equal(await rotulo(aba), "Ligar som");
+    await alternar("Pausar som e animação");
+    assert.ok((await quadrosEm(500)) > 2, "a cena segue com o som ligado");
+    await alternar("Ligar som e animação");
     await dormir(2600); // a cena ainda acomoda luzes e cores ao pausar
     assert.equal(await quadrosEm(500), 0, "a pausa para os quadros");
-    assert.equal(
-      await aba.$eval(".pausa", (b) => b.getAttribute("aria-label")),
-      "Retomar animação",
-    );
-    assert.equal(
-      await aba.evaluate(() => localStorage.getItem("cena")),
-      "pausada",
-    );
-    await aba.click(".pausa");
+    await alternar("Pausar som e animação");
     assert.ok((await quadrosEm(500)) > 2, "a cena volta");
 
     // Aba oculta e cena fora da tela: nada é desenhado.
@@ -201,7 +211,7 @@ export async function testarCena(base, executablePath) {
     );
     await aba.waitForFunction(() => !document.querySelector(".cena canvas"));
     assert.ok(await aba.$eval(".cidade", (e) => e.checkVisibility()));
-    assert.ok(await aba.$eval(".pausa", (e) => e.hidden));
+    assert.equal(await rotulo(aba), "Pausar som");
     assert.deepEqual(erros, []);
     await contexto.close();
 

@@ -1,25 +1,23 @@
-// Botão de som, volume e teclado. O áudio começa desligado e nada dele é
-// baixado antes do clique. Só o volume fica guardado para a próxima visita.
+// O botão de tocar, o volume e o teclado. O áudio começa desligado e nada dele
+// é baixado antes do clique. Só o volume fica guardado para a próxima visita.
+import { controle } from "../controle";
+
 const raiz = document.documentElement;
-const painel = document.querySelector<HTMLElement>(".som");
-const ligar = painel?.querySelector<HTMLButtonElement>(".ligar");
+const painel = document.querySelector<HTMLElement>(".controles");
+const botao = painel?.querySelector<HTMLButtonElement>(".tocar");
 const volume = painel?.querySelector<HTMLInputElement>(".volume");
 const abrir = painel?.querySelector<HTMLButtonElement>(".abrir-teclado");
 const teclado = document.querySelector<HTMLElement>(".teclado");
 
 type Radio = Awaited<ReturnType<typeof import("./radio").criarRadio>>;
 
-if (
-  painel &&
-  ligar &&
-  volume &&
-  abrir &&
-  teclado &&
-  "AudioWorkletNode" in window
-) {
+if (painel && botao && volume && abrir && teclado) {
+  // Sem AudioWorklet, o botão cuida só da animação.
+  let comSom = "AudioWorkletNode" in window;
   let contexto: AudioContext | undefined;
   let radio: Radio | undefined;
   let ligado = false;
+  let parada = false; // a cena
   let espera = 0; // suspende o áudio depois que o volume chega a zero
   let estacao = raiz.dataset.estacao ?? "";
 
@@ -30,8 +28,16 @@ if (
   }
 
   const mostrar = () => {
-    ligar.textContent = ligado ? "Desligar" : "Ligar som";
-    ligar.setAttribute("aria-label", ligado ? "Desligar som" : "Ligar som");
+    const temCena = controle.pausarCena !== null;
+    const tocando = comSom ? ligado : !parada;
+    const alvo = comSom ? (temCena ? "som e animação" : "som") : "animação";
+    const acao = tocando ? "Pausar" : "Ligar";
+    // Antes do primeiro clique a cena já se move: o botão só liga o som.
+    const rotulo = `${acao} ${tocando || parada ? alvo : "som"}`;
+    botao.toggleAttribute("data-tocando", tocando);
+    botao.setAttribute("aria-label", rotulo);
+    botao.title = rotulo;
+    botao.hidden = !comSom && !temCena;
     volume.hidden = abrir.hidden = !ligado;
     if (!ligado) mostrarTeclado(false);
   };
@@ -42,37 +48,55 @@ if (
   };
   const aplicarVolume = () => radio?.volume(ligado ? +volume.value / 100 : 0);
 
-  async function alternar() {
-    clearTimeout(espera);
-    if (ligado) {
-      ligado = false;
-      aplicarVolume();
-      mostrar();
-      espera = window.setTimeout(() => void contexto?.suspend(), 400);
-      return;
-    }
+  const pausarCena = (sim: boolean) => {
+    parada = sim;
+    controle.pausarCena?.(sim);
+  };
+
+  async function ligar() {
     // Criar e retomar aqui, antes de qualquer espera: os navegadores só
     // liberam o áudio dentro do gesto da pessoa.
     contexto ??= new AudioContext({ latencyHint: "interactive" });
     void contexto.resume();
     if (!radio) {
-      ligar!.disabled = true;
-      try {
-        const { criarRadio } = await import("./radio");
-        radio = await criarRadio(contexto);
-      } catch {
-        ligar!.textContent = "Som indisponível";
-        return;
-      }
-      ligar!.disabled = false;
-      ligar!.focus({ preventScroll: true });
+      const { criarRadio } = await import("./radio");
+      radio = await criarRadio(contexto);
     }
     ligado = true;
     radio.sintonizar(estacao, 0);
     aplicarVolume();
+  }
+  function desligar() {
+    ligado = false;
+    aplicarVolume();
+    espera = window.setTimeout(() => void contexto?.suspend(), 400);
+  }
+
+  // Um botão só: tocar liga o som e a cena; pausar para os dois.
+  let ocupado = false; // baixando o som
+  async function alternar() {
+    if (ocupado) return;
+    clearTimeout(espera);
+    const tocar = comSom ? !ligado : parada;
+    pausarCena(!tocar);
+    if (comSom && tocar) {
+      ocupado = true;
+      botao!.setAttribute("aria-busy", "true");
+      try {
+        await ligar();
+      } catch {
+        comSom = false; // sem som, o botão continua valendo para a cena
+      }
+      botao!.removeAttribute("aria-busy");
+      ocupado = false;
+    } else if (comSom) desligar();
     mostrar();
   }
-  ligar.addEventListener("click", () => void alternar());
+  controle.atualizar = () => {
+    if (parada) controle.pausarCena?.(true);
+    mostrar();
+  };
+  botao.addEventListener("click", () => void alternar());
   abrir.addEventListener("click", () =>
     mostrarTeclado(teclado.hasAttribute("hidden")),
   );
@@ -186,5 +210,5 @@ if (
   addEventListener("keyup", (e) => soltar(e.code));
   addEventListener("blur", soltarTudo);
 
-  painel.hidden = false;
+  mostrar();
 }

@@ -25,10 +25,11 @@
 - `ClientRouter` do Astro no modo completo: a cena e o dial persistem entre as páginas. Isso prepara o canvas da Fase 3 e o som da Fase 4, que não pode cortar.
 - Durante a transição, o Chromium entrega os toques ao `<html>`; por isso o dial detecta o arrasto pela posição.
 - Three.js 0.188.0, em arquivo separado (140 KB), baixado depois do conteúdo. A cena não entra com movimento reduzido, economia de dados, sem WebGL 2 ou com placa emulada; aí fica o SVG.
-- A cena se encerra sozinha se o aparelho não mantiver o ritmo. Botão de pausa com a escolha guardada em `localStorage` (`cena`). O valor `sempre` força a cena e serve só aos testes.
+- A cena se encerra sozinha se o aparelho não mantiver o ritmo. Nos testes, `cena = sempre` no `localStorage` aceita placa emulada.
 - Medido em Intel Iris Xe: 60 quadros por segundo em 1440x900, em 1920x1080 com densidade 2 e no tamanho de celular.
 - Defeitos de shader podem aparecer só em placa real, e não no emulador (foi o caso da moldura em volta da fruta). Conferir as capturas com `--enable-gpu --use-angle=gl-egl`.
 - O `radio.wasm` compilado fica no Git, com a impressão digital das fontes ao lado: o deploy não precisa do Emscripten, e o teste acusa se ele ficar desatualizado. Depois de mexer em `dsp/`, rode `npm run som`.
+- Um botão só, com ícone, a pedido do Daniel: tocar liga o som e a cena; pausar para os dois. Volume e teclado aparecem com o som ligado. A pausa não é lembrada entre visitas.
 - O som nunca liga sozinho, nem em visitas seguintes; só o volume é lembrado (`localStorage`, `volume`). No modo simples não há som.
 - A música é uma só e não para; cada estação troca os instrumentos (`ARRANJO`, em `dsp/musica.hpp`).
 - Capturas de tela com várias abas em paralelo travam o Chromium: uma por vez.

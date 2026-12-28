@@ -42,7 +42,7 @@ export async function testarSom(base, executablePath) {
     await aba.setViewport({ width: 1280, height: 800 });
     await aba.goto(base, { waitUntil: "load" });
     const nivel = () => aba.evaluate(() => window.nivel());
-    const texto = () => aba.$eval(".ligar", (b) => b.textContent.trim());
+    const rotulo = () => aba.$eval(".tocar", (b) => b.ariaLabel);
     const visivel = (s) => aba.$eval(s, (e) => e.checkVisibility());
     const estavel = () =>
       aba.waitForFunction(
@@ -50,14 +50,14 @@ export async function testarSom(base, executablePath) {
       );
 
     await dormir(400);
-    assert.equal(await texto(), "Ligar som");
+    assert.equal(await rotulo(), "Ligar som");
     assert.equal(await nivel(), 0, "começa sem som");
     assert.ok(!baixou(), "nada é baixado antes do clique");
     assert.ok(!(await visivel(".volume")) && !(await visivel(".teclado")));
 
-    await aba.click(".ligar");
+    await aba.click(".tocar");
     await aba.waitForFunction(() => window.nivel() > 0.02, { timeout: 8000 });
-    assert.equal(await texto(), "Desligar");
+    assert.equal(await rotulo(), "Pausar som");
     assert.ok((await visivel(".volume")) && (await visivel(".abrir-teclado")));
 
     // Troca de página: o mesmo som continua.
@@ -148,15 +148,15 @@ export async function testarSom(base, executablePath) {
     await aba.keyboard.up("Enter");
 
     // Desligar: silêncio e áudio suspenso, sem gastar processador.
-    await aba.click(".ligar");
+    await aba.click(".tocar");
     await dormir(900);
-    assert.equal(await texto(), "Ligar som");
+    assert.equal(await rotulo(), "Ligar som");
     assert.equal(
       await aba.evaluate(() => window.escuta.context.state),
       "suspended",
     );
     assert.ok(!(await visivel(".teclado")));
-    await aba.click(".ligar");
+    await aba.click(".tocar");
     await aba.waitForFunction(() => window.nivel() > 0.015, { timeout: 5000 });
     assert.deepEqual(erros, []);
   } finally {

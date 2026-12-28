@@ -1,21 +1,14 @@
 // Decide se a cena em WebGL entra. O desenho em SVG já está na página e
 // continua valendo quando ela não entra: sem WebGL 2, com movimento reduzido,
 // com economia de dados ou em placa de vídeo emulada.
-const LEMBRETE = "cena"; // "pausada" ou, nos testes, "sempre"
+import { controle } from "../controle";
 
-function lembrar(valor: string | null) {
+/** Nos testes, `cena = sempre` aceita placa emulada. */
+function forcada() {
   try {
-    if (valor) localStorage.setItem(LEMBRETE, valor);
-    else localStorage.removeItem(LEMBRETE);
+    return localStorage.getItem("cena") === "sempre";
   } catch {
-    // Sem armazenamento, a escolha vale só para esta visita.
-  }
-}
-function lembrete() {
-  try {
-    return localStorage.getItem(LEMBRETE);
-  } catch {
-    return null;
+    return false;
   }
 }
 
@@ -45,33 +38,23 @@ function criarContexto(forcar: boolean) {
 }
 
 const recipiente = document.querySelector<HTMLElement>(".cena");
-const botao = recipiente?.querySelector<HTMLButtonElement>(".pausa");
 const reduzido = matchMedia("(prefers-reduced-motion: reduce)");
 
 async function iniciar() {
-  const guardado = lembrete();
-  if (!recipiente || !botao || reduzido.matches) return;
-  const contexto = criarContexto(guardado === "sempre");
+  if (!recipiente || reduzido.matches) return;
+  const forcar = forcada();
+  const contexto = criarContexto(forcar);
   if (!contexto) return;
   const { criarCena } = await import("./cena");
   const cena = await criarCena(recipiente, contexto, {
-    exigente: guardado !== "sempre",
-    aoEncerrar: () => (botao.hidden = true),
+    exigente: !forcar,
+    aoEncerrar: () => {
+      controle.pausarCena = null;
+      controle.atualizar();
+    },
   });
-  const pausar = (sim: boolean) => {
-    cena.pausar(sim);
-    botao.toggleAttribute("data-pausada", sim);
-    const rotulo = sim ? "Retomar animação" : "Pausar animação";
-    botao.setAttribute("aria-label", rotulo);
-    botao.title = rotulo;
-  };
-  pausar(guardado === "pausada");
-  botao.hidden = false;
-  botao.addEventListener("click", () => {
-    const sim = !botao.hasAttribute("data-pausada");
-    pausar(sim);
-    lembrar(sim ? "pausada" : null);
-  });
+  controle.pausarCena = cena.pausar;
+  controle.atualizar();
   reduzido.addEventListener("change", () => {
     if (reduzido.matches) cena.encerrar();
   });

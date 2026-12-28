@@ -349,26 +349,21 @@ header a {
   position: absolute;
   z-index: 1;
   top: 0;
-  right: calc(var(--margem) - 0.7rem);
-  display: flex;
-}
-/* Sem o botão de pausa, o de som encosta na margem do texto. */
-.controles:has(.pausa[hidden]) {
   right: var(--margem);
-}
-.som {
   display: flex;
   align-items: center;
   gap: 0.5rem;
 }
-.som[hidden],
-.som [hidden] {
+.controles [hidden] {
   display: none;
 }
 /* O botão tem 44px de altura para o toque; o balão desenhado é menor. */
-.som button {
+.controles button {
   position: relative;
   z-index: 0;
+  display: grid;
+  place-items: center;
+  min-width: 44px;
   min-height: 44px;
   padding: 0 0.9rem;
   border: 0;
@@ -377,10 +372,9 @@ header a {
   font: inherit;
   font-weight: 700;
   line-height: 1;
-  white-space: nowrap;
   cursor: pointer;
 }
-.som button::before {
+.controles button::before {
   content: "";
   position: absolute;
   z-index: -1;
@@ -389,21 +383,39 @@ header a {
   background: var(--mar);
 }
 @media (hover: hover) {
-  .som button:hover:enabled {
+  .abrir-teclado:hover {
     text-decoration: underline;
   }
 }
-.som button[aria-expanded="true"] {
+.controles button[aria-expanded="true"] {
   color: #1a1433;
 }
-.som button[aria-expanded="true"]::before {
+.controles button[aria-expanded="true"]::before {
   background: var(--fruta);
 }
-.som button:disabled {
-  cursor: default;
-}
-.som :focus-visible {
+.controles :focus-visible {
   outline-color: var(--nome);
+}
+.controles .tocar {
+  margin-right: calc(1.05rem - 22px); /* o círculo encosta na margem */
+  padding: 0;
+}
+.controles .tocar::before {
+  inset: calc(50% - 1.05rem);
+}
+.tocar svg {
+  width: 1.25rem;
+  fill: currentColor;
+}
+.tocar[aria-busy] svg {
+  opacity: 0.5;
+}
+.tocar .i-pausar,
+.tocar[data-tocando] .i-tocar {
+  display: none;
+}
+.tocar[data-tocando] .i-pausar {
+  display: inline;
 }
 .volume {
   width: clamp(4.4rem, 12vw, 8rem);
@@ -411,35 +423,6 @@ header a {
   margin: 0;
   accent-color: var(--nome);
   cursor: pointer;
-}
-.pausa {
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  padding: 0;
-  border: 0;
-  border-radius: 50%;
-  background: none;
-  color: var(--nome);
-  cursor: pointer;
-}
-.pausa[hidden] {
-  display: none;
-}
-.pausa:focus-visible {
-  outline-color: var(--nome);
-}
-.pausa svg {
-  width: 1.25rem;
-  fill: currentColor;
-}
-.pausa .i-tocar,
-.pausa[data-pausada] .i-pausar {
-  display: none;
-}
-.pausa[data-pausada] .i-tocar {
-  display: inline;
 }
 
 /* Dial */

@@ -50,39 +50,34 @@ const { estacao } = Astro.props;
       </div>
       <Cidade />
       <div class="controles">
-        <div class="som" hidden>
-          <input
-            class="volume"
-            type="range"
-            min="0"
-            max="100"
-            value="70"
-            aria-label="Volume"
-            hidden
-          />
-          <button
-            class="abrir-teclado"
-            type="button"
-            aria-expanded="false"
-            aria-controls="teclado"
-            hidden
-          >
-            Teclado
-          </button>
-          <button class="ligar" type="button">
-            Ligar som
-          </button>
-        </div>
+        <input
+          class="volume"
+          type="range"
+          min="0"
+          max="100"
+          value="70"
+          aria-label="Volume"
+          hidden
+        />
         <button
-          class="pausa"
+          class="abrir-teclado"
           type="button"
-          aria-label="Pausar animação"
-          title="Pausar animação"
+          aria-expanded="false"
+          aria-controls="teclado"
+          hidden
+        >
+          Teclado
+        </button>
+        <button
+          class="tocar"
+          type="button"
+          aria-label="Ligar som"
+          title="Ligar som"
           hidden
         >
           <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path class="i-pausar" d="M6 4h4v16H6zM14 4h4v16h-4z"></path>
-            <path class="i-tocar" d="M7 4l13 8-13 8z"></path>
+            <path class="i-pausar" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"></path>
+            <path class="i-tocar" d="M8 4.5l11 7.5-11 7.5z"></path>
           </svg>
         </button>
       </div>

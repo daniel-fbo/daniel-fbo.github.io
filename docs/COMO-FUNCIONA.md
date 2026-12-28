@@ -10,7 +10,7 @@ O site tem três camadas. Cada uma funciona sem a seguinte.
 | -------- | -------------------------- | ----------------------------- | ------------------------------------------- |
 | Conteúdo | Texto, links e dial        | `src/pages`, `src/components` | Sempre                                      |
 | Cena     | Mar, cidade e bolhas em 3D | `src/cena` (Three.js e GLSL)  | Depois do conteúdo, se o aparelho der conta |
-| Som      | Música, chiado e teclado   | `dsp` (C++) e `src/som`       | Só depois do clique em "Ligar som"          |
+| Som      | Música, chiado e teclado   | `dsp` (C++) e `src/som`       | Só depois do clique no botão de tocar       |
 
 Essa ideia se chama **melhoria progressiva**: a página já serve com HTML puro, e o resto é acréscimo.
 
@@ -116,7 +116,7 @@ O **analisador** separa o som em graves, médios e agudos. Os graves abrem o hal
 
 - `dsp/testes.cpp` roda sem navegador. Ele confere a afinação, o aliasing, a estabilidade do filtro, o volume parecido entre estações e que a saída nunca passa de 1.
 - `testes/som.test.mjs` compila e roda esses testes, e confere se o `.wasm` corresponde ao código atual.
-- `scripts/testar-som.mjs` abre o site num navegador, clica em "Ligar som" e mede o que chega à saída.
+- `scripts/testar-som.mjs` abre o site num navegador, clica no botão de tocar e mede o que chega à saída.
 
 Para ouvir cada estação em arquivo:
 
