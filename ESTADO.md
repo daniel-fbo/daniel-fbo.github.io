@@ -1,10 +1,10 @@
 # Estado
 
-**Fase atual:** 3 (cena em tempo real), pronta localmente. A Fase 2 foi aprovada em 28/12/2026.
+**Fase atual:** entre a 3 e a 4. Fases 1, 2 e 3 aprovadas e publicadas em 28/12/2026.
 
-**Publicado em 28/12/2026:** site em https://daniel-fbo.github.io (deploy pelo GitHub Actions a cada push na `main`), README do perfil e READMEs dos fixados.
+**No ar:** https://daniel-fbo.github.io (deploy pelo GitHub Actions a cada push na `main`), README do perfil e READMEs dos fixados.
 
-**Próximo passo:** o Daniel testa a cena e autoriza o push das Fases 2 e 3. Depois, Fase 4 (sintetizador em C++ e WebAssembly), effort high.
+**Próximo passo:** quando o Daniel voltar, começar a Fase 4 (sintetizador em C++ e WebAssembly), effort high. Perguntar antes se ele quer a fruta mais parecida com um caqui.
 
 ## Decisões do Daniel
 
