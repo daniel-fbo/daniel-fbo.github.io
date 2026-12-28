@@ -19,7 +19,9 @@ for (let x = 0; x <= 1600; x += 20) {
 morro += `L1600 ${BASE}Z`;
 
 let predios = "";
-let janelas = "";
+// Grupos de janelas, do que acende primeiro ao que só acende na noite alta.
+const GRUPOS = 6;
+const janelas = Array.from({ length: GRUPOS }, () => "");
 const retangulo = (x: number, y: number, w: number, h: number) =>
   `M${n(x)} ${n(y)}h${n(w)}v${n(h)}h${n(-w)}Z`;
 
@@ -37,8 +39,10 @@ for (let x = 40; x < 1560;) {
     predios += `M${n(x - 3)} ${n(topo)}L${n(x + largura / 2)} ${n(topo - 9)}L${n(x + largura + 3)} ${n(topo)}V${BASE}H${n(x - 3)}Z`;
   }
   for (let y = topo + 6; y < BASE - 10; y += 9)
-    for (let j = x + 4; j < x + largura - 5; j += 8)
-      if (sorteio() > 0.62) janelas += retangulo(j, y, 3.4, 4.4);
+    for (let j = x + 4; j < x + largura - 5; j += 8) {
+      const grupo = Math.floor((sorteio() / 0.78) * GRUPOS);
+      if (grupo < GRUPOS) janelas[grupo] += retangulo(j, y, 3.4, 4.4);
+    }
   x += largura + (centro ? 1 + sorteio() * 5 : 5 + sorteio() * 18);
 }
 ---
@@ -58,5 +62,11 @@ for (let x = 40; x < 1560;) {
   ></path>
   <circle class="c-farol" cx="1180" cy="-5" r="3.4"></circle>
   <path class="c-predios" d={predios}></path>
-  <path class="c-janelas" d={janelas}></path>
+  {janelas.map((d, i) => (
+    <path
+      class="c-janelas"
+      style={`--limiar:${(i * 0.13 + 0.03).toFixed(2)}`}
+      d={d}
+    />
+  ))}
 </svg>

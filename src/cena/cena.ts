@@ -50,7 +50,7 @@ const ESTRELAS: Record<string, number> = {
 };
 const DISTANCIA = 600; // da câmera até a cidade
 const PASSEIO = 70; // quanto a câmera anda de uma ponta à outra do dial
-const ACOMODAR = 1000; // ms de quadros depois de trocar de estação
+const ACOMODAR = 2300; // ms de quadros depois de trocar de estação
 
 interface Opcoes {
   /** Encerra a cena se o aparelho não der conta. */
@@ -163,6 +163,7 @@ export async function criarCena(
     uTempo: { value: 0 },
     uPasso: { value: 1 },
     uEstrelas: { value: 0 },
+    uLuzes: { value: 0 },
     uAstro: { value: new Vector3() },
     uEmblema: { value: mascaraDoEmblema(astro.querySelector("svg")!) },
     ...(Object.fromEntries(
@@ -337,6 +338,7 @@ export async function criarCena(
       u[nome as keyof typeof CORES].value.set(
         estilo.getPropertyValue(variavel).trim(),
       );
+    u.uLuzes.value = Number(estilo.getPropertyValue("--luzes"));
     const alvo = ESTRELAS[raiz.dataset.estacao ?? ""] ?? 0;
     u.uEstrelas.value += (alvo - u.uEstrelas.value) * 0.08;
   }

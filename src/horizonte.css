@@ -74,6 +74,13 @@
   initial-value: #0a2438;
 }
 
+/* Fração de janelas acesas: sobe conforme anoitece e cai ao amanhecer. */
+@property --luzes {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0.1;
+}
+
 /* Pôr do sol */
 :root {
   --ceu1: #ffc08a;
@@ -86,6 +93,7 @@
   --mar: #143a52;
   --fundo: #0a2438;
   --luz: #ffe07a;
+  --luzes: 0.1;
   --claro: #fff4dc;
   --suave: #c9dbe6;
   --margem: clamp(1.25rem, 5vw, 5rem);
@@ -102,6 +110,7 @@
   --nome: #0e1740;
   --mar: #15366a;
   --fundo: #0b1f45;
+  --luzes: 0.35;
 }
 /* Anoitecer */
 :root[data-estacao="coletivos"] {
@@ -114,6 +123,7 @@
   --nome: #fff4dc;
   --mar: #2b2358;
   --fundo: #18133a;
+  --luzes: 0.55;
 }
 /* Noite alta */
 :root[data-estacao="academicos"] {
@@ -126,6 +136,7 @@
   --nome: #fff4dc;
   --mar: #0f2350;
   --fundo: #081433;
+  --luzes: 0.78;
 }
 /* Amanhecer */
 :root[data-estacao="contato"] {
@@ -138,6 +149,7 @@
   --nome: #123c49;
   --mar: #174b5a;
   --fundo: #0d3644;
+  --luzes: 0.2;
   --luz: #fff3c0;
 }
 
@@ -279,6 +291,8 @@ header a {
 }
 .c-janelas {
   fill: var(--luz);
+  /* Cada grupo surge quando --luzes passa do limiar dele. */
+  opacity: calc((var(--luzes) - var(--limiar)) * 20);
 }
 .c-farol {
   fill: #ff5b4d;
@@ -645,7 +659,8 @@ article p {
       --fruta 0.7s,
       --nome 0.7s,
       --mar 0.7s,
-      --fundo 0.7s;
+      --fundo 0.7s,
+      --luzes 2s;
   }
   .astro {
     transition:

@@ -71,13 +71,15 @@ vec3 ceu(vec2 p) {
   float d = length(p - uAstro.xy - vec2(0.0, raio * 0.28));
   c = mix(c, uFruta, 0.09 * borda(d - raio * 2.0) + 0.12 * borda(d - raio * 1.42));
   vec2 e = (p - uAstro.xy) / uAstro.z + 0.5;
-  if (all(greaterThan(e, vec2(0.0))) && all(lessThan(e, vec2(1.0)))) {
-    vec4 m = texture2D(uEmblema, vec2(e.x, 1.0 - e.y));
-    c = mix(c, uFruta, m.r);
-    float nivel = 0.735 + 0.028 * sin(e.x * 19.0 + uTempo * 0.9) + 0.01 * sin(uTempo * 0.5);
-    c = mix(c, uMorro, m.b * borda((nivel - e.y) * uAstro.z));
-    c = mix(c, uCasa, m.g);
-  }
+  // A leitura fica fora de qualquer if: dentro dele, a placa erra o nível de
+  // detalhe na borda e desenha uma moldura em volta da fruta.
+  vec2 dentro = step(vec2(0.0), e) * step(e, vec2(1.0));
+  vec2 lido = clamp(e, 0.0, 1.0);
+  vec4 m = texture2D(uEmblema, vec2(lido.x, 1.0 - lido.y)) * dentro.x * dentro.y;
+  c = mix(c, uFruta, m.r);
+  float nivel = 0.735 + 0.028 * sin(e.x * 19.0 + uTempo * 0.9) + 0.01 * sin(uTempo * 0.5);
+  c = mix(c, uMorro, m.b * borda((nivel - e.y) * uAstro.z));
+  c = mix(c, uCasa, m.g);
   return c;
 }
 // Reflexos em traços horizontais, que crescem ao se aproximar.
@@ -128,7 +130,7 @@ precision highp float;
 varying vec3 vLocal, vNormal2;
 varying float vSemente;
 varying vec2 vTamanho;
-uniform float uTempo;
+uniform float uTempo, uLuzes; // uLuzes: fração de janelas acesas
 uniform vec3 uCasa, uMorro, uLuz;
 ${RUIDO}
 void main() {
@@ -143,7 +145,9 @@ void main() {
     float dentro = step(0.0, i.x) * step(i.x, n.x - 1.0) * step(0.0, i.y) * step(i.y, n.y - 1.0);
     float a = acaso(i + vSemente * 91.0);
     float turno = floor(uTempo / 14.0 + a * 9.0);
-    float acesa = step(0.55, acaso(i + vSemente * 57.0 + turno * 0.37));
+    // Cada janela tem seu limiar: acendem uma a uma conforme anoitece.
+    float limiar = acaso(i + vSemente * 57.0 + turno * 0.37);
+    float acesa = smoothstep(limiar, limiar + 0.03, uLuzes);
     vec2 j = smoothstep(vec2(0.21) + w * 0.5, vec2(0.21) - w * 0.5, f);
     c = mix(c, uLuz, j.x * j.y * acesa * dentro);
   }

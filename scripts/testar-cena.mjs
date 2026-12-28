@@ -163,7 +163,7 @@ export async function testarCena(base, executablePath) {
     };
     assert.ok((await quadrosEm(500)) > 2, "a cena se move");
     await aba.click(".pausa");
-    await dormir(1300);
+    await dormir(2600); // a cena ainda acomoda luzes e cores ao pausar
     assert.equal(await quadrosEm(500), 0, "a pausa para os quadros");
     assert.equal(
       await aba.$eval(".pausa", (b) => b.getAttribute("aria-label")),

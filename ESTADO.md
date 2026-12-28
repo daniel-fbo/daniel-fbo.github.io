@@ -27,6 +27,7 @@
 - Three.js 0.188.0, em arquivo separado (140 KB), baixado depois do conteúdo. A cena não entra com movimento reduzido, economia de dados, sem WebGL 2 ou com placa emulada; aí fica o SVG.
 - A cena se encerra sozinha se o aparelho não mantiver o ritmo. Botão de pausa com a escolha guardada em `localStorage` (`cena`). O valor `sempre` força a cena e serve só aos testes.
 - Medido em Intel Iris Xe: 60 quadros por segundo em 1440x900, em 1920x1080 com densidade 2 e no tamanho de celular.
+- Defeitos de shader podem aparecer só em placa real, e não no emulador (foi o caso da moldura em volta da fruta). Conferir as capturas com `--enable-gpu --use-angle=gl-egl`.
 - "Ligar som" só entra na Fase 4, quando funcionar.
 - Capturas de tela com várias abas em paralelo travam o Chromium: uma por vez.
 - Astro 7.5.3 e Node 22.24.0, instalado pelo nvm.
