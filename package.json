@@ -14,6 +14,7 @@
     "validar": "node scripts/validar-projetos.mjs",
     "readme": "node scripts/gerar-readme.mjs",
     "teste": "node --test testes/*.test.mjs",
+    "som": "node scripts/compilar-som.mjs",
     "verificar": "node scripts/verificar.mjs"
   },
   "devDependencies": {

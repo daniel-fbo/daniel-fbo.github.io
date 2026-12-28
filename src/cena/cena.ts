@@ -28,6 +28,7 @@ import {
   Vector3,
   WebGLRenderer,
 } from "three";
+import { som } from "../som/nivel";
 import * as glsl from "./shaders";
 
 ColorManagement.enabled = false;
@@ -51,6 +52,8 @@ const ESTRELAS: Record<string, number> = {
 const DISTANCIA = 600; // da câmera até a cidade
 const PASSEIO = 70; // quanto a câmera anda de uma ponta à outra do dial
 const ACOMODAR = 2300; // ms de quadros depois de trocar de estação
+
+const SILENCIO = { grave: 0, medio: 0, agudo: 0 };
 
 interface Opcoes {
   /** Encerra a cena se o aparelho não der conta. */
@@ -164,6 +167,7 @@ export async function criarCena(
     uPasso: { value: 1 },
     uEstrelas: { value: 0 },
     uLuzes: { value: 0 },
+    uSom: { value: new Vector3() }, // graves, médios e agudos, de 0 a 1
     uAstro: { value: new Vector3() },
     uEmblema: { value: mascaraDoEmblema(astro.querySelector("svg")!) },
     ...(Object.fromEntries(
@@ -342,6 +346,15 @@ export async function criarCena(
     const alvo = ESTRELAS[raiz.dataset.estacao ?? ""] ?? 0;
     u.uEstrelas.value += (alvo - u.uEstrelas.value) * 0.08;
   }
+  // Sobe rápido e desce devagar: a cena pulsa com a música, sem piscar.
+  function lerSom() {
+    const { grave, medio, agudo } = som.medir?.() ?? SILENCIO;
+    [grave, medio, agudo].forEach((alvo, i) => {
+      const atual = u.uSom.value.getComponent(i);
+      const passo = (alvo - atual) * (alvo > atual ? 0.3 : 0.07);
+      u.uSom.value.setComponent(i, atual + passo);
+    });
+  }
   function lerAstro() {
     const base = recipiente.getBoundingClientRect();
     const r = astro.getBoundingClientRect();
@@ -381,6 +394,7 @@ export async function criarCena(
     if (!pausada) u.uTempo.value += Math.min(passo, 100) / 1000;
     if (agora < acomodarAte) lerPagina();
     lerAstro();
+    lerSom();
     renderizador.render(cena, camera);
     if (!pausada && passo < 1000) avaliar(passo);
     rodar();

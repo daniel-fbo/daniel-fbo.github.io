@@ -4,6 +4,7 @@ import perfil from "../../dados/perfil.json";
 import Cidade from "../components/Cidade.astro";
 import Dial from "../components/Dial.astro";
 import Emblema from "../components/Emblema.astro";
+import Teclado from "../components/Teclado.astro";
 import { endereco, type Estacao } from "../estacoes";
 import titulo from "../fontes/dela-gothic-one.woff2?url";
 import texto from "../fontes/zen-kaku-gothic-new-400.woff2?url";
@@ -48,21 +49,47 @@ const { estacao } = Astro.props;
         <Emblema />
       </div>
       <Cidade />
-      <button
-        class="pausa"
-        type="button"
-        aria-label="Pausar animação"
-        title="Pausar animação"
-        hidden
-      >
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <path class="i-pausar" d="M6 4h4v16H6zM14 4h4v16h-4z"></path>
-          <path class="i-tocar" d="M7 4l13 8-13 8z"></path>
-        </svg>
-      </button>
+      <div class="controles">
+        <div class="som" hidden>
+          <input
+            class="volume"
+            type="range"
+            min="0"
+            max="100"
+            value="70"
+            aria-label="Volume"
+            hidden
+          />
+          <button
+            class="abrir-teclado"
+            type="button"
+            aria-expanded="false"
+            aria-controls="teclado"
+            hidden
+          >
+            Teclado
+          </button>
+          <button class="ligar" type="button">
+            Ligar som
+          </button>
+        </div>
+        <button
+          class="pausa"
+          type="button"
+          aria-label="Pausar animação"
+          title="Pausar animação"
+          hidden
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path class="i-pausar" d="M6 4h4v16H6zM14 4h4v16h-4z"></path>
+            <path class="i-tocar" d="M7 4l13 8-13 8z"></path>
+          </svg>
+        </button>
+      </div>
     </div>
     <div class="horizonte" transition:persist="dial" transition:animate="none">
       <Dial atual={estacao} />
+      <Teclado />
     </div>
     <div class="bolhas" aria-hidden="true">
       <i></i>
@@ -79,6 +106,7 @@ const { estacao } = Astro.props;
     <script>
       import "../dial";
       import "../cena/iniciar";
+      import "../som/iniciar";
     </script>
   </body>
 </html>

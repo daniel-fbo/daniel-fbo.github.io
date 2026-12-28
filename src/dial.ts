@@ -17,6 +17,10 @@ function sintonizar(p: number, link: HTMLAnchorElement) {
   raiz.style.setProperty("--p", String(p));
   raiz.dataset.estacao = link.dataset.estacao;
   for (const a of links) a.toggleAttribute("data-perto", a === link);
+  // O som, se estiver ligado, chia conforme a distância até a estação.
+  document.dispatchEvent(
+    new CustomEvent("sintonia", { detail: Math.abs(p - posicaoDe(link)) }),
+  );
 }
 
 function marcarAtual() {

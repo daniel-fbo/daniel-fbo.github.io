@@ -1,10 +1,10 @@
 # Estado
 
-**Fase atual:** entre a 3 e a 4. Fases 1, 2 e 3 aprovadas e publicadas em 28/12/2026.
+**Fase atual:** 4 (sintetizador), pronta localmente e sem push. Fases 1, 2 e 3 publicadas em 28/12/2026.
 
 **No ar:** https://daniel-fbo.github.io (deploy pelo GitHub Actions a cada push na `main`), README do perfil e READMEs dos fixados.
 
-**Próximo passo:** quando o Daniel voltar, começar a Fase 4 (sintetizador em C++ e WebAssembly), effort high. Perguntar antes se ele quer a fruta mais parecida com um caqui.
+**Próximo passo:** o Daniel ouve a música e testa o teclado, porque só foram feitas medições, sem escuta. Com o OK dele, push da Fase 4. Depois, Fase 5 (README animado), effort medium. Falta ele dizer se quer a fruta mais parecida com um caqui.
 
 ## Decisões do Daniel
 
@@ -28,7 +28,9 @@
 - A cena se encerra sozinha se o aparelho não mantiver o ritmo. Botão de pausa com a escolha guardada em `localStorage` (`cena`). O valor `sempre` força a cena e serve só aos testes.
 - Medido em Intel Iris Xe: 60 quadros por segundo em 1440x900, em 1920x1080 com densidade 2 e no tamanho de celular.
 - Defeitos de shader podem aparecer só em placa real, e não no emulador (foi o caso da moldura em volta da fruta). Conferir as capturas com `--enable-gpu --use-angle=gl-egl`.
-- "Ligar som" só entra na Fase 4, quando funcionar.
+- O `radio.wasm` compilado fica no Git, com a impressão digital das fontes ao lado: o deploy não precisa do Emscripten, e o teste acusa se ele ficar desatualizado. Depois de mexer em `dsp/`, rode `npm run som`.
+- O som nunca liga sozinho, nem em visitas seguintes; só o volume é lembrado (`localStorage`, `volume`). No modo simples não há som.
+- A música é uma só e não para; cada estação troca os instrumentos (`ARRANJO`, em `dsp/musica.hpp`).
 - Capturas de tela com várias abas em paralelo travam o Chromium: uma por vez.
 - Astro 7.5.3 e Node 22.24.0, instalado pelo nvm.
 - TypeScript fixado em 6.0.3: `@astrojs/check` ainda não aceita o 7.

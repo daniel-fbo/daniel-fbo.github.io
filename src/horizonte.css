@@ -345,11 +345,74 @@ header a {
 .cena[data-viva] ~ .horizonte .reflexo {
   display: none;
 }
-.pausa {
+.controles {
   position: absolute;
   z-index: 1;
   top: 0;
   right: calc(var(--margem) - 0.7rem);
+  display: flex;
+}
+/* Sem o botão de pausa, o de som encosta na margem do texto. */
+.controles:has(.pausa[hidden]) {
+  right: var(--margem);
+}
+.som {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.som[hidden],
+.som [hidden] {
+  display: none;
+}
+/* O botão tem 44px de altura para o toque; o balão desenhado é menor. */
+.som button {
+  position: relative;
+  z-index: 0;
+  min-height: 44px;
+  padding: 0 0.9rem;
+  border: 0;
+  background: none;
+  color: var(--claro);
+  font: inherit;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.som button::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: calc(50% - 1.05rem) 0;
+  border-radius: 2.1rem;
+  background: var(--mar);
+}
+@media (hover: hover) {
+  .som button:hover:enabled {
+    text-decoration: underline;
+  }
+}
+.som button[aria-expanded="true"] {
+  color: #1a1433;
+}
+.som button[aria-expanded="true"]::before {
+  background: var(--fruta);
+}
+.som button:disabled {
+  cursor: default;
+}
+.som :focus-visible {
+  outline-color: var(--nome);
+}
+.volume {
+  width: clamp(4.4rem, 12vw, 8rem);
+  height: 44px;
+  margin: 0;
+  accent-color: var(--nome);
+  cursor: pointer;
+}
+.pausa {
   display: grid;
   place-items: center;
   width: 44px;
@@ -469,6 +532,60 @@ header a {
   margin-left: -2.5px;
   border-radius: 0 0 5px 5px;
   background: var(--fruta);
+}
+/* Teclado musical, dentro do mar. */
+.teclado {
+  --largura: min(100% - 2 * var(--margem), 40rem);
+  --tecla: calc(var(--largura) / var(--brancas));
+  position: relative;
+  height: 8.5rem;
+  margin: 0.4rem 0 0.6rem;
+  touch-action: none;
+  user-select: none;
+}
+.teclado[hidden] {
+  display: none;
+}
+.teclado button {
+  position: absolute;
+  top: 0;
+  display: grid;
+  place-items: end center;
+  padding: 0 0 0.6rem;
+  border: 0;
+  border-radius: 0 0 0.5rem 0.5rem;
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+}
+.branca {
+  left: calc(var(--margem) + var(--x) * var(--tecla));
+  width: calc(var(--tecla) - 3px);
+  height: 100%;
+  background: var(--claro);
+  color: #1a1433;
+}
+.preta {
+  z-index: 1;
+  left: calc(var(--margem) + (var(--x) - 0.31) * var(--tecla));
+  width: calc(var(--tecla) * 0.62 - 3px);
+  height: 60%;
+  background: #1a1433;
+  color: #fff;
+}
+.teclado button[data-soando] {
+  background: var(--fruta);
+  color: #1a1433;
+}
+.teclado button:focus-visible {
+  z-index: 2;
+}
+@media (pointer: coarse) {
+  .teclado span {
+    display: none;
+  }
 }
 .reflexo {
   position: absolute;
@@ -627,7 +744,7 @@ article p {
 }
 @media (max-width: 43.75rem) {
   .cena {
-    --alcance: 6.25rem;
+    --alcance: 4.9rem; /* a fruta não encosta nos botões de som */
     height: 13.5rem;
   }
   /* Dois andares, para os nomes não se encostarem. */

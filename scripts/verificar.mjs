@@ -11,12 +11,14 @@ import lighthouse, { desktopConfig } from "lighthouse";
 import puppeteer from "puppeteer-core";
 import { testarCena } from "./testar-cena.mjs";
 import { testarDial } from "./testar-dial.mjs";
+import { testarSom } from "./testar-som.mjs";
 
 const raiz = fileURLToPath(new URL("..", import.meta.url));
 const dist = join(raiz, "dist");
 const saida = join(raiz, ".tmp/verificar");
 const LIMITE_KB = { js: 30, css: 20, html: 30 }; // gzip, por página
 const LIMITE_CENA_KB = 170; // Three.js e shaders, baixados depois do conteúdo
+const LIMITE_SOM_KB = 30; // sintetizador, baixado ao ligar o som
 const NOTA_MINIMA = { performance: 90, accessibility: 90 };
 const NOTA_COM_CENA = { performance: 80, accessibility: 90 };
 const CHROMIUM = process.env.CHROMIUM ?? "/usr/bin/chromium";
@@ -109,6 +111,17 @@ for (const f of readdirSync(join(dist, "_astro")))
     const kb = gzipSync(readFileSync(join(dist, "_astro", f))).length / 1024;
     relatar("orçamento da cena", kb <= LIMITE_CENA_KB, `${kb.toFixed(1)} KB`);
   }
+{
+  const kb = readdirSync(join(dist, "_astro"))
+    .filter((f) => /^(radio|processador)\..*\.(js|wasm)$/.test(f))
+    .map((f) => gzipSync(readFileSync(join(dist, "_astro", f))).length / 1024)
+    .reduce((a, b) => a + b, 0);
+  relatar(
+    "orçamento do som",
+    kb > 0 && kb <= LIMITE_SOM_KB,
+    `${kb.toFixed(1)} KB`,
+  );
+}
 const conferirExternos = Promise.all(
   [...externos].map(async (url) => {
     try {
@@ -144,6 +157,11 @@ try {
     (e) => relatar("cena", false, e.message),
   );
 
+  const conferirSom = testarSom(base, CHROMIUM).then(
+    () => relatar("som", true),
+    (e) => relatar("som", false, e.message),
+  );
+
   // Uma aba por vez: capturas simultâneas travam o Chromium.
   for (const { url } of paginas) {
     for (const [tela, [width, height]] of Object.entries(TELAS)) {
@@ -176,7 +194,7 @@ try {
       relatar(`dial ${tela}`, false, e.message);
     }
   }
-  await Promise.all([conferirExternos, conferirCena]);
+  await Promise.all([conferirExternos, conferirCena, conferirSom]);
 
   // Um por vez: medições simultâneas distorcem a nota de desempenho.
   async function medir(url, instancia, minimas, extra = {}, rotulo = "") {

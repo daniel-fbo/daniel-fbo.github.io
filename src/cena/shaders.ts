@@ -29,6 +29,7 @@ uniform float uDial;       // altura do dial, logo abaixo do horizonte
 uniform float uTempo;
 uniform float uPasso;      // pixels de CSS por pixel da tela
 uniform float uEstrelas;
+uniform vec3 uSom;         // graves, médios e agudos da música, de 0 a 1
 uniform vec3 uAstro;       // centro x, centro y, largura
 uniform vec3 uCeu1, uCeu2, uCeu3, uMar, uFruta, uCasa, uMorro, uClaro;
 uniform sampler2D uEmblema;
@@ -69,7 +70,7 @@ vec3 ceu(vec2 p) {
   // Fruta, com halo em dois discos chapados e o mar dela balançando.
   float raio = uAstro.z * 0.5;
   float d = length(p - uAstro.xy - vec2(0.0, raio * 0.28));
-  c = mix(c, uFruta, 0.09 * borda(d - raio * 2.0) + 0.12 * borda(d - raio * 1.42));
+  c = mix(c, uFruta, 0.09 * borda(d - raio * (2.0 + 0.7 * uSom.x)) + 0.12 * borda(d - raio * (1.42 + 0.32 * uSom.x)));
   vec2 e = (p - uAstro.xy) / uAstro.z + 0.5;
   // A leitura fica fora de qualquer if: dentro dele, a placa erra o nível de
   // detalhe na borda e desenha uma moldura em volta da fruta.
@@ -77,7 +78,7 @@ vec3 ceu(vec2 p) {
   vec2 lido = clamp(e, 0.0, 1.0);
   vec4 m = texture2D(uEmblema, vec2(lido.x, 1.0 - lido.y)) * dentro.x * dentro.y;
   c = mix(c, uFruta, m.r);
-  float nivel = 0.735 + 0.028 * sin(e.x * 19.0 + uTempo * 0.9) + 0.01 * sin(uTempo * 0.5);
+  float nivel = 0.735 + (0.028 + 0.05 * uSom.y) * sin(e.x * 19.0 + uTempo * 0.9) + 0.01 * sin(uTempo * 0.5);
   c = mix(c, uMorro, m.b * borda((nivel - e.y) * uAstro.z));
   c = mix(c, uCasa, m.g);
   return c;
@@ -99,7 +100,8 @@ vec4 mar(vec2 p) {
   // A espessura segue a altura da onda: traços afilados nas pontas.
   float crista = clamp((onda - 0.55) * 2.6, 0.0, 0.75);
   c = mix(c, uClaro, smoothstep(fora - 0.05 - 0.1 * suave, fora + 0.05 + 0.1 * suave, crista) * step(0.01, crista) * mix(0.02, 0.1, calmo));
-  float largura = uAstro.z * (0.42 + 0.3 * r / uDial);
+  // Com som, o reflexo alarga junto com os graves.
+  float largura = uAstro.z * (0.42 + 0.3 * r / uDial) * (1.0 + 0.6 * uSom.x);
   float lado = abs(p.x - uAstro.x) / largura;
   float luz = clamp((ruido(x * 6.5 - uTempo * 0.45 + linha * 5.0, linha + 40.0) + 0.35 - lado * 0.95) * 1.5, 0.0, 0.7);
   c = mix(c, uFruta, smoothstep(fora - 0.05 - 0.1 * suave, fora + 0.05 + 0.1 * suave, luz) * step(0.01, luz) * calmo * 0.55);
@@ -167,6 +169,7 @@ export const BOLHA_VERT = /* glsl */ `
 attribute vec4 aBolha; // x, fase, tamanho, ritmo
 uniform vec2 uTela;
 uniform float uHorizonte, uTempo;
+uniform vec3 uSom;
 varying vec2 vP;
 varying float vVida, vFase, vRaio;
 void main() {
@@ -179,7 +182,7 @@ void main() {
   vVida = vida;
   vFase = aBolha.y;
   vRaio = aBolha.z;
-  vec2 p = centro + position.xy * 2.0 * (aBolha.z + 1.0) * smoothstep(0.0, 0.12, vida);
+  vec2 p = centro + position.xy * 2.0 * (aBolha.z + 1.0) * (1.0 + 0.5 * uSom.y + 0.6 * uSom.z) * smoothstep(0.0, 0.12, vida);
   gl_Position = vec4(p.x / uTela.x * 2.0 - 1.0, 1.0 - p.y / uTela.y * 2.0, 0.0, 1.0);
 }`;
 

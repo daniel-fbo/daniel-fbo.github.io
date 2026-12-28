@@ -1,0 +1,53 @@
+---
+// De dó a mi, com a letra do computador que toca cada nota. As pretas ficam na
+// fileira de cima, como num piano. `code` é a posição física da tecla.
+const TECLAS = [
+  ["dó", "KeyA", "A"],
+  ["dó sustenido", "KeyW", "W"],
+  ["ré", "KeyS", "S"],
+  ["ré sustenido", "KeyE", "E"],
+  ["mi", "KeyD", "D"],
+  ["fá", "KeyF", "F"],
+  ["fá sustenido", "KeyT", "T"],
+  ["sol", "KeyG", "G"],
+  ["sol sustenido", "KeyY", "Y"],
+  ["lá", "KeyH", "H"],
+  ["lá sustenido", "KeyU", "U"],
+  ["si", "KeyJ", "J"],
+  ["dó agudo", "KeyK", "K"],
+  ["dó sustenido agudo", "KeyO", "O"],
+  ["ré agudo", "KeyL", "L"],
+  ["ré sustenido agudo", "KeyP", "P"],
+  ["mi agudo", "Semicolon", "Ç"],
+];
+const brancas = TECLAS.filter(([nome]) => !nome.includes("sustenido")).length;
+let antes = 0; // brancas já desenhadas
+const teclas = TECLAS.map(([nome, codigo, letra], i) => {
+  const preta = nome.includes("sustenido");
+  const x = preta ? antes : antes++;
+  return { nome, codigo, letra, preta, x, nota: 72 + i };
+});
+---
+
+<div
+  class="teclado"
+  id="teclado"
+  role="group"
+  aria-label="Teclado musical"
+  style={`--brancas:${brancas}`}
+  hidden
+>
+  {teclas.map((t, i) => (
+    <button
+      type="button"
+      class={t.preta ? "preta" : "branca"}
+      style={`--x:${t.x}`}
+      aria-label={t.nome}
+      data-nota={t.nota}
+      data-tecla={t.codigo}
+      tabindex={i ? -1 : 0}
+    >
+      <span aria-hidden="true">{t.letra}</span>
+    </button>
+  ))}
+</div>
