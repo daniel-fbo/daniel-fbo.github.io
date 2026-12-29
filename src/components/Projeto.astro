@@ -5,7 +5,11 @@ interface Props {
   projeto: Projeto;
 }
 const { projeto: p } = Astro.props;
-const contexto = [p.disciplina, p.emGrupo && "em grupo", p.ano]
+const contexto = [
+  p.disciplina,
+  p.equipe && `equipe de ${p.equipe} pessoas`,
+  p.ano,
+]
   .filter(Boolean)
   .join(", ");
 // O resumo aceita o **negrito** e o *itálico* do Markdown, como no README.

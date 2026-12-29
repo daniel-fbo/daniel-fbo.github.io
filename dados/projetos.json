@@ -83,7 +83,7 @@
       ],
       "repo": "https://github.com/daniel-fbo/big-o-lab",
       "ano": 2026,
-      "emGrupo": true,
+      "equipe": 2,
       "minhaParte": "Em dupla: lidero a API, a persistência e o estimador de complexidade."
     },
     {
@@ -95,7 +95,7 @@
       "repo": "https://github.com/daniel-fbo/grupo13-compiladores-2026-2",
       "ano": 2026,
       "disciplina": "Compiladores 1",
-      "emGrupo": true,
+      "equipe": 4,
       "minhaParte": "Liderei a equipe de 4 pessoas e coordenei as sprints e a integração entre as fases do interpretador.",
       "destaque": true
     },
@@ -108,7 +108,7 @@
       "repo": "https://github.com/daniel-fbo/structura",
       "ano": 2026,
       "disciplina": "Projeto de Algoritmos",
-      "emGrupo": true,
+      "equipe": 2,
       "minhaParte": "Metade do trabalho, em dupla, com foco na análise estrutural e na interface.",
       "destaque": true
     },
@@ -121,7 +121,7 @@
       "repo": "https://github.com/daniel-fbo/nightfall-looter",
       "ano": 2026,
       "disciplina": "Projeto de Algoritmos",
-      "emGrupo": true,
+      "equipe": 2,
       "minhaParte": "Metade do trabalho, em dupla, incluindo os algoritmos gulosos e os testes deles.",
       "destaque": true
     },
@@ -134,7 +134,7 @@
       "repo": "https://github.com/daniel-fbo/algoritmica",
       "ano": 2026,
       "disciplina": "Projeto de Algoritmos",
-      "emGrupo": true,
+      "equipe": 2,
       "minhaParte": "Metade do trabalho, em dupla, incluindo o minigame de Kruskal."
     },
     {
@@ -146,7 +146,7 @@
       "repo": "https://github.com/daniel-fbo/credifab-mds-2026-1",
       "ano": 2026,
       "disciplina": "Métodos de Desenvolvimento de Software",
-      "emGrupo": true,
+      "equipe": 12,
       "minhaParte": "Testes com Pytest, medição de cobertura e documentação.",
       "destaque": true
     },
@@ -169,7 +169,7 @@
       "repo": "https://github.com/daniel-fbo/trabalho-ed1-2025-4",
       "ano": 2026,
       "disciplina": "Estruturas de Dados 1",
-      "emGrupo": true,
+      "equipe": 2,
       "minhaParte": "Em dupla: a maior parte dos cadastros de clientes e produtos, com as telas, e a liberação de memória."
     },
     {
@@ -181,7 +181,7 @@
       "repo": "https://github.com/daniel-fbo/chess-game-oo-epf",
       "ano": 2025,
       "disciplina": "Programação Orientada a Objetos",
-      "emGrupo": true,
+      "equipe": 3,
       "minhaParte": "Em trio: front-end, controllers e integração."
     },
     {

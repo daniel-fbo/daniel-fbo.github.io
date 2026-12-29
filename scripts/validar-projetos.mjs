@@ -13,7 +13,7 @@ const CAMPOS = [
   "site",
   "ano",
   "disciplina",
-  "emGrupo",
+  "equipe",
   "minhaParte",
   "destaque",
   "planejado",
@@ -49,16 +49,26 @@ export function validar(dados) {
         erro(`"${c}" deve ser um endereço https`);
     if (p.ano !== undefined && !Number.isInteger(p.ano))
       erro('"ano" deve ser um número inteiro');
-    for (const c of ["emGrupo", "destaque", "planejado"])
+    for (const c of ["destaque", "planejado"])
       if (p[c] !== undefined && typeof p[c] !== "boolean")
         erro(`"${c}" deve ser true ou false`);
     if (p.planejado && (p.destaque || p.site))
       erro('projeto planejado não pode ter "destaque" nem "site"');
     if (p.categoria === "academico" && !texto(p.disciplina))
       erro('projeto acadêmico precisa de "disciplina"');
-    if (p.categoria === "individual" && p.emGrupo)
-      erro("projeto individual não pode ser em grupo");
-    if ((p.emGrupo || p.categoria === "coletivo") && !texto(p.minhaParte))
+    if (
+      p.equipe !== undefined &&
+      !(Number.isInteger(p.equipe) && p.equipe >= 2)
+    )
+      erro('"equipe" deve ser o número de pessoas, a partir de 2');
+    if (p.categoria === "individual" && p.equipe !== undefined)
+      erro('projeto individual não pode ter "equipe"');
+    if (p.categoria === "coletivo" && p.equipe === undefined)
+      erro('projeto coletivo precisa de "equipe"');
+    if (
+      (p.equipe !== undefined || p.categoria === "coletivo") &&
+      !texto(p.minhaParte)
+    )
       erro('trabalho em grupo precisa de "minhaParte"');
   });
   if (dados.projetos.filter((p) => p?.destaque).length > 6)

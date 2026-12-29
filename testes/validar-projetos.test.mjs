@@ -33,10 +33,18 @@ test("trabalho em grupo exige minhaParte", () => {
       ...base,
       categoria: "academico",
       disciplina: "EDA",
-      emGrupo: true,
+      equipe: 2,
     }),
     /minhaParte/,
   );
+});
+test("equipe é um número a partir de 2, só em trabalho em grupo", () => {
+  const coletivo = { ...base, categoria: "coletivo", minhaParte: "A API." };
+  assert.equal(erros({ ...coletivo, equipe: 2 }), "");
+  assert.match(erros(coletivo), /precisa de "equipe"/);
+  assert.match(erros({ ...coletivo, equipe: 1 }), /a partir de 2/);
+  assert.match(erros({ ...coletivo, equipe: "2" }), /a partir de 2/);
+  assert.match(erros({ ...base, equipe: 2 }), /não pode ter "equipe"/);
 });
 test("recusa link sem https", () => {
   assert.match(erros({ ...base, repo: "http://a.com" }), /https/);

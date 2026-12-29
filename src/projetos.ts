@@ -10,7 +10,8 @@ export interface Projeto {
   site?: string;
   ano?: number;
   disciplina?: string;
-  emGrupo?: boolean;
+  /** Número de pessoas, contando comigo. Ausente em trabalho individual. */
+  equipe?: number;
   minhaParte?: string;
   destaque?: boolean;
   planejado?: boolean;

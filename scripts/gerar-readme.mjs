@@ -14,7 +14,10 @@ const SECOES = [
 
 function linha(p) {
   const nome = p.repo ? `[**${p.nome}**](${p.repo})` : `**${p.nome}**`;
-  const contexto = [p.disciplina, p.emGrupo && "em grupo"].filter(Boolean);
+  const contexto = [
+    p.disciplina,
+    p.equipe && `equipe de ${p.equipe} pessoas`,
+  ].filter(Boolean);
   const sufixo = contexto.length ? ` (${contexto.join(", ")})` : "";
   return `- ${nome}${sufixo}: ${p.resumo} ${p.tecnologias.join(", ")}.`;
 }
