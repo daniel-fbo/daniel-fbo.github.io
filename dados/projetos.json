@@ -1,6 +1,15 @@
 {
   "projetos": [
     {
+      "id": "srs-api",
+      "nome": "SRS API",
+      "categoria": "individual",
+      "resumo": "API REST de repetição espaçada para flashcards, com agendamento FSRS e SM-2.",
+      "tecnologias": ["Java", "Spring"],
+      "repo": "https://github.com/daniel-fbo/srs-api",
+      "destaque": true
+    },
+    {
       "id": "conversor-epub",
       "nome": "Conversor EPUB",
       "categoria": "individual",
@@ -24,14 +33,6 @@
       "categoria": "individual",
       "resumo": "Sistema de álgebra computacional: aritmética exata, teoria dos números, polinômios e grupos de permutação.",
       "tecnologias": ["C++", "WebAssembly"],
-      "planejado": true
-    },
-    {
-      "id": "srs-api",
-      "nome": "SRS API",
-      "categoria": "individual",
-      "resumo": "API REST de repetição espaçada para flashcards, com agendamento FSRS e SM-2.",
-      "tecnologias": ["Java", "Spring"],
       "planejado": true
     },
     {
