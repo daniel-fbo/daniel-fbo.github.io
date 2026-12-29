@@ -3,7 +3,10 @@
   "curso": "Engenharia de Software, Universidade de Brasília (UnB)",
   "ferramentas": [
     { "nome": "C++", "uso": "programação competitiva" },
-    { "nome": "Java, Spring, Maven", "uso": "desenvolvimento de software" }
+    {
+      "nome": "Java, Spring, Maven, Flyway, Testcontainers",
+      "uso": "desenvolvimento de software"
+    }
   ],
   "email": "dopfilipe@gmail.com",
   "github": "https://github.com/daniel-fbo",

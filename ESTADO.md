@@ -8,6 +8,7 @@
 
 ## Decisões do Daniel
 
+- 29/12/2026: as edições à mão no README do perfil (Maven, SRS API como feito, textos do Conversor EPUB e do Pergunte à Foca) foram levadas para `dados/`. O fluxo é só `dados/` → site e README; edição direta no README é sobrescrita.
 - Fase 2: direção "Horizonte" com cabeçalho compacto, fontes proporcionais e texto centralizado nos balões.
 - O e-mail pode ser público.
 - O site inclui currículo, experiências e prêmios. A fonte é `curriculo.local.pdf` (cópia local, fora do Git).

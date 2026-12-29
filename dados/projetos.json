@@ -4,23 +4,24 @@
       "id": "srs-api",
       "nome": "SRS API",
       "categoria": "individual",
-      "resumo": "API REST de repetição espaçada para flashcards, com agendamento FSRS e SM-2.",
-      "tecnologias": ["Java", "Spring"],
+      "resumo": "API REST de um **sistema de repetição espaçada** (*spaced repetition system*): baralhos, cartões e revisões agendadas por algoritmos como **FSRS** e **SM-2**, no estilo de aplicativos de flashcards.",
+      "tecnologias": ["Java", "Spring", "Flyway", "Testcontainers"],
       "repo": "https://github.com/daniel-fbo/srs-api",
+      "ano": 2026,
       "destaque": true
     },
     {
       "id": "conversor-epub",
       "nome": "Conversor EPUB",
       "categoria": "individual",
-      "resumo": "Ferramenta de linha de comando que junta os capítulos de um mangá em um EPUB por volume, no formato do Kindle.",
+      "resumo": "Ferramenta de linha de comando que junta capítulos em JPEG/PNG em um EPUB por volume, no formato do Kindle.",
       "tecnologias": ["Python", "Pillow"],
       "repo": "https://github.com/daniel-fbo/conversor_epub",
       "destaque": true
     },
     {
       "id": "ps-cjr",
-      "nome": "Pergunte à Foca e página de apresentação",
+      "nome": "Pergunte à Foca",
       "categoria": "individual",
       "resumo": "Duas páginas sem framework, feitas para o processo seletivo da CJR a partir dos tutoriais da empresa.",
       "tecnologias": ["HTML", "CSS", "JavaScript"],
