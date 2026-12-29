@@ -96,7 +96,7 @@
       "ano": 2026,
       "disciplina": "Compiladores 1",
       "equipe": 4,
-      "minhaParte": "Liderei a equipe de 4 pessoas e coordenei as sprints e a integração entre as fases do interpretador.",
+      "minhaParte": "Liderei a equipe e coordenei as sprints e a integração entre as fases do interpretador.",
       "destaque": true
     },
     {
@@ -109,7 +109,7 @@
       "ano": 2026,
       "disciplina": "Projeto de Algoritmos",
       "equipe": 2,
-      "minhaParte": "Metade do trabalho, em dupla, com foco na análise estrutural e na interface.",
+      "minhaParte": "Metade do trabalho, com foco na análise estrutural e na interface.",
       "destaque": true
     },
     {
@@ -122,7 +122,7 @@
       "ano": 2026,
       "disciplina": "Projeto de Algoritmos",
       "equipe": 2,
-      "minhaParte": "Metade do trabalho, em dupla, incluindo os algoritmos gulosos e os testes deles.",
+      "minhaParte": "Metade do trabalho, incluindo os algoritmos gulosos e os testes deles.",
       "destaque": true
     },
     {
@@ -135,7 +135,7 @@
       "ano": 2026,
       "disciplina": "Projeto de Algoritmos",
       "equipe": 2,
-      "minhaParte": "Metade do trabalho, em dupla, incluindo o minigame de Kruskal."
+      "minhaParte": "Metade do trabalho, incluindo o minigame de Kruskal."
     },
     {
       "id": "credifab",
@@ -170,7 +170,7 @@
       "ano": 2026,
       "disciplina": "Estruturas de Dados 1",
       "equipe": 2,
-      "minhaParte": "Em dupla: a maior parte dos cadastros de clientes e produtos, com as telas, e a liberação de memória."
+      "minhaParte": "A maior parte dos cadastros de clientes e produtos, com as telas, e a liberação de memória."
     },
     {
       "id": "xadrez",
@@ -182,7 +182,7 @@
       "ano": 2025,
       "disciplina": "Programação Orientada a Objetos",
       "equipe": 3,
-      "minhaParte": "Em trio: front-end, controllers e integração."
+      "minhaParte": "Front-end, controllers e integração."
     },
     {
       "id": "rh-diac",
