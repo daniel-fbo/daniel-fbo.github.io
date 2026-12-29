@@ -6,6 +6,10 @@
     {
       "nome": "Java, Spring, Maven, Flyway, Testcontainers",
       "uso": "desenvolvimento de software"
+    },
+    {
+      "nome": "Python, FastAPI, Flask, Bottle, Pydantic, Pytest, NumPy, Matplotlib, Pillow, Pygame",
+      "uso": "desenvolvimento de software"
     }
   ],
   "email": "dopfilipe@gmail.com",
