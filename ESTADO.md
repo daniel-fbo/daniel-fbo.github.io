@@ -14,7 +14,7 @@
 - Tabela de repositórios aprovada em 28/12/2026. Já aplicado: `estudos` privado, `github-readme-stats` e `personal-portfolio` arquivados, descrições e tópicos.
 - `estudos-app` fica público, mas fora do site e dos fixados.
 - Fixados: `conversor_epub`, Mini-C, Structura, Nightfall Looter, Credifab.
-- Coletivos: a seção entrou em 28/12/2026 com o Big O Lab, feito em dupla. O Daniel lidera a API, a persistência e o estimador. Está como `planejado: true`; tirar quando houver código.
+- Coletivos: a seção entrou em 28/12/2026 com o Big O Lab, feito em dupla. O Daniel lidera a API, a persistência e o estimador. Saiu de `planejado` em 29/12/2026, a pedido do Daniel, com a estrutura do repositório criada.
 - Projeto planejado que já tem repositório aparece com link no README do perfil.
 - Mini CAS, SRS API, Algebra Visualizer, Organum, Papytron e Khalix entram no site mesmo sem código. Devem aparecer marcados como "planejado", sem parecer prontos. O campo é `planejado: true`.
 - O currículo em PDF pode ser publicado com o telefone (`public/curriculo.pdf`). A autorização vale para o PDF; o telefone não vai no texto do site.

@@ -83,8 +83,7 @@
       "repo": "https://github.com/daniel-fbo/big-o-lab",
       "ano": 2026,
       "emGrupo": true,
-      "minhaParte": "Em dupla: lidero a API, a persistência e o estimador de complexidade.",
-      "planejado": true
+      "minhaParte": "Em dupla: lidero a API, a persistência e o estimador de complexidade."
     },
     {
       "id": "mini-c",
