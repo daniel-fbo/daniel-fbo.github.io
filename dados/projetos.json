@@ -87,6 +87,24 @@
       "minhaParte": "Lidero a API, a persistência e o estimador de complexidade."
     },
     {
+      "id": "lado-b",
+      "nome": "Lado B",
+      "categoria": "coletivo",
+      "resumo": "Plataforma self-hosted de streaming de música, com aplicativo Android, player web e reprodução offline.",
+      "tecnologias": [
+        "Kotlin",
+        "Spring",
+        "PostgreSQL",
+        "FFmpeg",
+        "Android",
+        "TypeScript"
+      ],
+      "repo": "https://github.com/daniel-fbo/lado-b",
+      "ano": 2026,
+      "equipe": 2,
+      "minhaParte": "Sou responsável por autenticação, busca, streaming, sincronização, downloads offline e player web."
+    },
+    {
       "id": "mini-c",
       "nome": "Mini-C",
       "categoria": "academico",
