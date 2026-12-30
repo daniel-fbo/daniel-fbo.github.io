@@ -64,14 +64,7 @@
       "nome": "Lado B",
       "categoria": "coletivo",
       "resumo": "Plataforma self-hosted de streaming de música, com aplicativo Android, player web e reprodução offline.",
-      "tecnologias": [
-        "Kotlin",
-        "Spring",
-        "PostgreSQL",
-        "FFmpeg",
-        "Android",
-        "TypeScript"
-      ],
+      "tecnologias": ["Kotlin", "Spring", "PostgreSQL", "FFmpeg", "TypeScript"],
       "repo": "https://github.com/daniel-fbo/lado-b",
       "ano": 2026,
       "equipe": 2,

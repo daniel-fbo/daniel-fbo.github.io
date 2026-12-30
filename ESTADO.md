@@ -8,6 +8,7 @@
 
 ## Decisões do Daniel
 
+- 30/12/2026: a pedido do Daniel, a linha "NumPy, Matplotlib, Pillow, Pygame" saiu das ferramentas e "Android" saiu das tecnologias do Lado B.
 - 30/12/2026: Pergunte à Foca (`ps-cjr`) saiu do site e do README do perfil, a pedido do Daniel. O repositório continua como estava.
 - 29/12/2026: as edições à mão no README do perfil (Maven, SRS API como feito, textos do Conversor EPUB e do Pergunte à Foca) foram levadas para `dados/`. O fluxo é só `dados/` → site e README; edição direta no README é sobrescrita.
 - Fase 2: direção "Horizonte" com cabeçalho compacto, fontes proporcionais e texto centralizado nos balões.

@@ -12,10 +12,6 @@
       "uso": "aplicações web"
     },
     {
-      "nome": "NumPy, Matplotlib, Pillow, Pygame",
-      "uso": "computação numérica, imagens e jogos"
-    },
-    {
       "nome": "Docker, Maven, Gradle, Flyway, Testcontainers, Pytest",
       "uso": "build, testes e infraestrutura"
     }
