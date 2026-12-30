@@ -69,24 +69,6 @@
       "planejado": true
     },
     {
-      "id": "big-o-lab",
-      "nome": "Big O Lab",
-      "categoria": "coletivo",
-      "resumo": "Estima a complexidade de uma função Python na prática: roda com entradas crescentes, mede o tempo e ajusta a curva.",
-      "tecnologias": [
-        "Python",
-        "FastAPI",
-        "NumPy",
-        "SQLite",
-        "Docker",
-        "Pytest"
-      ],
-      "repo": "https://github.com/daniel-fbo/big-o-lab",
-      "ano": 2026,
-      "equipe": 2,
-      "minhaParte": "Lidero a API, a persistência e o estimador de complexidade."
-    },
-    {
       "id": "lado-b",
       "nome": "Lado B",
       "categoria": "coletivo",
@@ -103,6 +85,24 @@
       "ano": 2026,
       "equipe": 2,
       "minhaParte": "Sou responsável por autenticação, busca, streaming, sincronização, downloads offline e player web."
+    },
+    {
+      "id": "big-o-lab",
+      "nome": "Big O Lab",
+      "categoria": "coletivo",
+      "resumo": "Estima a complexidade de uma função Python na prática: roda com entradas crescentes, mede o tempo e ajusta a curva.",
+      "tecnologias": [
+        "Python",
+        "FastAPI",
+        "NumPy",
+        "SQLite",
+        "Docker",
+        "Pytest"
+      ],
+      "repo": "https://github.com/daniel-fbo/big-o-lab",
+      "ano": 2026,
+      "equipe": 2,
+      "minhaParte": "Lidero a API, a persistência e o estimador de complexidade."
     },
     {
       "id": "mini-c",
