@@ -20,15 +20,6 @@
       "destaque": true
     },
     {
-      "id": "ps-cjr",
-      "nome": "Pergunte à Foca",
-      "categoria": "individual",
-      "resumo": "Duas páginas sem framework, feitas para o processo seletivo da CJR a partir dos tutoriais da empresa.",
-      "tecnologias": ["HTML", "CSS", "JavaScript"],
-      "repo": "https://github.com/daniel-fbo/ps-cjr",
-      "ano": 2026
-    },
-    {
       "id": "mini-cas",
       "nome": "Mini CAS",
       "categoria": "individual",
