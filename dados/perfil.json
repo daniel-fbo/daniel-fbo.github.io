@@ -5,11 +5,15 @@
     { "nome": "C++", "uso": "programação competitiva" },
     {
       "nome": "Java, Spring, Maven, Flyway, Testcontainers",
-      "uso": "desenvolvimento de software"
+      "uso": "APIs REST e back-end"
     },
     {
-      "nome": "Python, FastAPI, Flask, Bottle, Pydantic, Pytest, NumPy, Matplotlib, Pillow, Pygame",
-      "uso": "desenvolvimento de software"
+      "nome": "Python, FastAPI, Flask, Pytest",
+      "uso": "aplicações web e testes"
+    },
+    {
+      "nome": "NumPy, Matplotlib, Pillow, Pygame",
+      "uso": "computação numérica, imagens e jogos"
     }
   ],
   "email": "dopfilipe@gmail.com",
