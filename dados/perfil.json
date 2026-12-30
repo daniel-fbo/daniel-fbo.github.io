@@ -4,16 +4,20 @@
   "ferramentas": [
     { "nome": "C++", "uso": "programação competitiva" },
     {
-      "nome": "Java, Spring, Maven, Flyway, Testcontainers",
+      "nome": "Java, Kotlin, Spring, PostgreSQL",
       "uso": "APIs REST e back-end"
     },
     {
-      "nome": "Python, FastAPI, Flask, Pytest",
-      "uso": "aplicações web e testes"
+      "nome": "Python, FastAPI, Flask, TypeScript",
+      "uso": "aplicações web"
     },
     {
       "nome": "NumPy, Matplotlib, Pillow, Pygame",
       "uso": "computação numérica, imagens e jogos"
+    },
+    {
+      "nome": "Docker, Maven, Gradle, Flyway, Testcontainers, Pytest",
+      "uso": "build, testes e infraestrutura"
     }
   ],
   "email": "dopfilipe@gmail.com",
